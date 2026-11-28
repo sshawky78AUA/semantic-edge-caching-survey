@@ -82,7 +82,7 @@ def ratio():
               f"{d['h10']:7.3f}{d['h11']:7.3f}{d['I']:+10.2f} ± {d['ci']:.2f}{lm:>10s}")
 
 
-def boot_rho(res, nb=2000, seed=0):
+def boot_rho(res, nb=1000, seed=0):
     """Reward on the grid that minimizes the mean SP cost, and a percentile bootstrap interval
     from resampling the seeds (the same seeds at every grid point)."""
     C = NAMES.index('sp_cost')
