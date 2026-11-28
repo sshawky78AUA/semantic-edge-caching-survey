@@ -1,0 +1,67 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, >={Stealth[length=2mm]},
+  layer/.style={draw=#1!65!black, fill=#1!7, rounded corners=3pt, line width=0.6pt, align=left, text width=4.0cm, inner sep=4pt, minimum height=1.45cm},
+  proc/.style={draw=black!65, fill=black!3, rounded corners=3pt, line width=0.6pt, align=center, text width=3.7cm, inner sep=4pt, minimum height=1.3cm},
+  tier/.style={draw=black!65, fill=white, rounded corners=2pt, line width=0.5pt, align=center, text width=3.5cm, minimum height=0.6cm, inner sep=2pt},
+  hdr/.style={font=\footnotesize\bfseries, align=center},
+  lab/.style={font=\scriptsize, inner sep=1.2pt},
+  flow/.style={->, line width=0.55pt, black!75},
+  grp/.style={draw=black!35, dashed, rounded corners=4pt, fill=black!1, inner sep=8pt}]
+
+\def\xL{2.3}\def\xM{9.0}\def\xR{15.2}\def\yH{1.2}
+
+\node[layer=blue]   (time)    at (\xL, 0)     {\textbf{Time} (Sec.~\ref{subsec:time})\\ Zipf demand $\mathbf q(e)$, exponent $\gamma$\\ drift $\delta$ per epoch\\ estimator $\to\hat{\mathbf q}(e)$};
+\node[layer=teal]   (meaning) at (\xL,-1.75)  {\textbf{Meaning} (Sec.~\ref{subsec:meaning})\\ embeddings $\mathbf v_i$, similarity $S_{ij}$\\ threshold $\tau\to$ coverage $A_{ij}$\\ fidelity $\phi_i$};
+\node[layer=orange] (place)   at (\xL,-3.5)   {\textbf{Place} (Sec.~\ref{subsec:place})\\ random direction, speed $v$\\ range $r$, transfer time $t_f$\\ usable links $\eta_{uw}(t)$};
+\node[layer=red]    (people)  at (\xL,-5.25)  {\textbf{People} (Sec.~\ref{subsec:people})\\ user side: reward $\rho\to\mathcal P(\rho)$\\ SP side: independent or\\ coordinated BS caches};
+\node[layer=violet, minimum height=1.0cm] (dev) at (\xL,-7.0) {\textbf{Controller resources} (Sec.~\ref{subsec:device})\\ estimator memory $M$ entries};
+\node[hdr] (lhdr) at (\xL,\yH) {Model layers};
+\coordinate (lxt) at (-0.25,0); \coordinate (lxb) at (-0.25,-7.0);
+\begin{scope}[on background layer]
+\node[grp, fit=(lhdr)(time)(dev)(lxt)(lxb)] (lbox) {};
+\end{scope}
+\draw[flow, violet!70!black] (dev.west) -- (lxb) -- node[lab, rotate=90, fill=black!1, pos=0.5] {memory $M$ limits the estimator} (lxt) -- (time.west);
+
+\node[proc] (bsp) at (\xM,-0.6)  {\textbf{BS placement}\\ independent: coverage \eqref{eq:cover}\\ coordinated: saving \eqref{eq:coopgain}};
+\node[proc] (res) at (\xM,-2.6)  {\textbf{Residual demand}\\ $\tilde q_i\propto\hat q_i$ for items\\ not covered by BS caches};
+\node[proc] (dvp) at (\xM,-4.9)  {\textbf{Device placement}\\ proportional, or mobility-\\aware replica counts};
+\draw[flow] (bsp) -- (res); \draw[flow] (res) -- (dvp);
+\node[hdr] (phdr) at (\xM,\yH) {Per-epoch placement};
+\begin{scope}[on background layer]
+\node[grp, fit=(phdr)(bsp)(dvp)] (pbox) {};
+\end{scope}
+
+\def\xJ{6.4}\def\xT{5.45}
+\draw[flow] (time.east) -- (\xJ,0) |- ([yshift=0.3cm]bsp.west);
+\draw[flow] (meaning.east) -- (\xJ,-1.75) |- ([yshift=-0.3cm]bsp.west);
+\draw[flow] (place.east) -- (\xJ,-3.5) |- ([yshift=0.3cm]dvp.west);
+\draw[flow] (people.east |- 0,-5.0) -- (dvp.west |- 0,-5.0);
+\node[lab, above] at (\xT,0)     {$\hat{\mathbf q}(e)$};
+\node[lab, above] at (\xT,-1.75) {$A_{ij}$};
+\node[lab, above] at (\xT,-3.5)  {$\hat p_c$};
+\node[lab, above] at (\xT,-5.0)  {$\mathcal P(\rho)$, mode};
+
+\node[tier] (t0) at (\xR,-0.5)  {Own cache ($k{=}0$), delay $d_0$};
+\node[tier] (t1) at (\xR,-1.55) {D2D, $\eta_{uw}(t){=}1$ ($k{=}1$), $d_1$};
+\node[tier] (t2) at (\xR,-2.6)  {Serving BS ($k{=}2$), $d_2$};
+\node[tier, dashed] (t3) at (\xR,-3.65) {Other BS, coord.\ ($k{=}3$), $d_3$};
+\node[tier, fill=black!7] (t4) at (\xR,-4.7) {Backhaul ($k{=}4$), $d_4$};
+\foreach \a/\b in {t0/t1,t1/t2,t2/t3,t3/t4} \draw[flow] (\a) -- node[lab, right=2pt] {miss} (\b);
+\node[hdr] (shdr) at (\xR,\yH) {Per-slot service};
+\node[font=\scriptsize] (rq) at (\xR,0.45) {request $i\sim\mathbf q(e)$; hit if $S_{ij}\ge\tau$};
+\begin{scope}[on background layer]
+\node[grp, fit=(shdr)(t0)(t4)] (sbox) {};
+\end{scope}
+\draw[flow, line width=0.9pt] (pbox.east |- res) -- node[lab, above] {caches $X_{n,i}$} (sbox.west |- res);
+
+\node[proc, fill=yellow!12, draw=yellow!45!black, text width=3.5cm, minimum height=1.0cm] (met) at (\xR,-7.0) {\textbf{Metrics} (Sec.~\ref{subsec:metrics})\\ $h_k,\ h,\ \bar d,\ \bar\phi,\ J_{\SP}$, regret};
+\draw[flow] (sbox.south) -- (met.north);
+\node[proc, fill=red!5, draw=red!60!black, minimum height=1.0cm] (stk) at (\xM,-7.0) {\textbf{SP sets the reward (leader)}\\ $\rho^\star=\arg\min_\rho J_{\SP}(\rho)$, \eqref{eq:stackelberg}};
+\draw[flow, red!65!black, dashed] (met.west) -- node[lab, above] {$J_{\SP}(\rho)$} (stk.east);
+\draw[flow, red!65!black, dashed] (stk.west) -- (5.95,-7.0) |- node[lab, right, pos=0.25] {$\rho^\star$} ([yshift=-0.3cm]people.east);
+\end{tikzpicture}
+\caption{Block diagram of the unified caching model (UCM). Four layers and the controller resources feed a per-epoch placement step. Each request then moves down the per-slot service chain until a tier holds an item that satisfies the hit rule~\eqref{eq:hit}. The dashed tier exists only under SP coordination. The SP moves first and chooses the reward $\rho$ that minimizes its cost $J_{\SP}$, and the users respond once through the people layer.}
+\label{fig:ucm}
+\end{figure*}

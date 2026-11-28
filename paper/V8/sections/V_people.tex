@@ -1,0 +1,71 @@
+\section{People: cooperation and incentives}
+\label{sec:V_people}
+
+The people axis covers who holds content and on what terms they share it. Base station caches belong to the SP, which can coordinate them, device caches belong to users, who share only when sharing pays, and content providers and operators must agree on who pays for storage at the edge. This section reviews SP-side cooperation, user-side cooperation, and the incentive mechanisms that connect the parties. Table~\ref{tab:people} summarizes representative~works.
+
+\subsection{SP-side cooperation}
+When one SP controls several caches, it can place content jointly instead of storing the same popular items everywhere. FemtoCaching is the reference model for this case~\cite{shanmugam2013femtocaching}: a user can reach several helpers, and the SP chooses what each helper stores to minimize the expected download delay. The problem maximizes a monotone submodular function over a matroid, so greedy placement achieves at least half of the optimum.
+
+Coordination can also use the delivery side. Poularakis~\emph{et~al.} combined caching with multicast, so that requests for the same file at nearby times are served by one multicast stream, and they optimized the caching policy for this delivery mode~\cite{poularakis2016multicast}. They reported gains of 19\% over existing caching schemes when users tolerate a delay of three minutes, with larger gains for steeper popularity. For dynamic content that must be refreshed, Abolhassani, Tadrous, and Eryilmaz showed that distributed edge caches refreshed by multicast become cheaper than a single edge cache as their number grows~\cite{abolhassani2022single}. In vehicular networks, Qiao~\emph{et~al.} let a macro cell, roadside units, and vehicles cooperate in placement and delivery~\cite{qiao2020drl}. They solved a double time-scale Markov decision process with a deep deterministic policy gradient method, and the cooperative scheme lowered system cost and delivery latency and raised the hit ratio compared with non-cooperative and random caching. The tutorial of Paschos~\emph{et~al.} places these models within the wider study of caching networks~\cite{paschos2018role}.
+
+SP-side cooperation has a clear cost model: the SP pays for inter-BS transfers, gains from fewer backhaul fetches, and can enforce its decision. Coordination raises the number of distinct items at the edge from the size of one cache up to the sum of all~caches.
+
+\subsection{User-side cooperation}
+Device caches add storage that grows with the number of users. Golrezaei~\emph{et~al.} proposed D2D collaboration in which users cache files and serve neighbors over short links, alongside femtocaching helpers~\cite{golrezaei2013femtocaching}. Aggregate device storage scales with the user population at no infrastructure cost to the SP, and short D2D links can be reused many times across a cell. On the other hand, each device holds little, a copy helps only users within radio range, and the owner decides whether the copy is shared at all.
+
+Social structure was used early to decide which users should cache. Ba\c{s}tu\u{g}~\emph{et~al.} predicted influential users and seeded them with content that they then spread to their social ties over D2D links~\cite{bastug2014living}. Hamidouche, Saad, and Debbah used many-to-many matching games for proactive social caching in small cell networks~\cite{hamidouche2014matching}. Gabr~\emph{et~al.} studied the delivery phase of a mobility-aware D2D caching network, where social relationships predict meeting probabilities and similar interests raise the chance that a neighbor holds the requested item~\cite{gabr2018content}. They found an optimal delivery policy by dynamic programming and a suboptimal algorithm with close performance for many slots, and later derived the caching policy that maximizes the hit probability under a reliability constraint, using an inter-contact model of user meetings~\cite{gabr2019social}.
+
+User-side cooperation raises two problems that SP-side cooperation does not: participation, because a user pays energy and storage to serve others, and free riding, because a user who does not share can still receive content from those who do. Incentive mechanisms address~both.
+
+\subsection{Incentive mechanisms}
+\emph{Stackelberg games.} Most incentive designs give the operator the first move. Chen~\emph{et~al.} let the BS reward user terminals that share content over D2D links~\cite{chen2016d2dstackelberg}: the BS minimizes its cost, each user maximizes its utility, and the resulting Stackelberg equilibrium exists and is computed with an iterative gradient algorithm. Shen~\emph{et~al.} applied the same structure between a mobile network operator, which sets the price of cache space as leader, and content providers, which choose how much to cache as competing followers~\cite{shen2016stackelberg}.
+
+\emph{Contracts.} When the operator does not know the types of the other parties, contract theory designs offers that each type accepts truthfully. Hamidouche, Saad, and Debbah proposed contracts between an operator and content providers whose traffic loads are private~\cite{hamidouche2016contracts}. Their pricing model is budget balanced, and no content provider has an incentive to choose a contract designed for another~type.
+
+\emph{Evolutionary games.} Stackelberg and contract models treat a few players well, but D2D networks have many users who adapt over time. Li~\emph{et~al.} used evolutionary game theory to model which users cache and share which content, taking mobility and cost into account, and derived the users' best strategies and the system equilibrium~\cite{li2021evolutionary}. In their simulations the scheme cut the total transmission cost by 42.5\% to 55.2\% and the cellular load by 21.5\% to~56.4\%.
+
+\emph{Pricing, trading, and markets.} A separate line treats proactive content as a good that is priced and traded, starting from proactive download with demand shaping~\cite{tadrous2015proactive} and from joint smart pricing and proactive content caching for mobile services~\cite{tadrous2016pricing}. Hosny~\emph{et~al.} studied peer-to-peer trading of proactively downloaded content with dynamic pricing~\cite{hosny2015marketplace}. Alotaibi~\emph{et~al.} formulated the tension between a carrier and its users as a Stackelberg game in which the carrier sets prices first and users respond with proactive downloads and resale prices~\cite{alotaibi2015game}. A carrier that allows proactive downloads with trading can earn more than one that allows them without trading, while users also pay less. Luong~\emph{et~al.} survey economic and pricing models for 5G resource management, including caching and offloading~\cite{luong2017economic}.
+
+\subsection{Coupling between the two sides}
+The two forms of cooperation are usually studied apart. Coordinated placement raises the number of distinct items at the edge~\cite{shanmugam2013femtocaching,poularakis2016multicast}, and cooperation among a macro cell, roadside units, and vehicles lowers cost compared with non-cooperative caching~\cite{qiao2020drl}. When both draw on the same pool of uncovered demand, an accounting argument, which we state here because we found no study that tests it, suggests that they substitute for each other. A participant is worth paying only for the requests it serves that would otherwise go to the backhaul or to another BS. Without coordination, every BS holds the same head of the popularity distribution, the requests left for devices are the items just below that head, and each device copy saves a full backhaul fetch. With coordination, the edge already holds many more distinct items, so a device copy of one of them saves only the gap between the inter-BS and D2D delays, the same payment buys a smaller saving, and the SP should recruit fewer users. Coordination also leaves fewer popular items for devices to cover, which changes which items users are paid to store. The argument assumes that devices and BSs serve the same requests; with per-user preferences or content that only devices can hold, D2D copies would cover demand that coordination cannot, and the substitution could weaken or reverse. The direction holds whenever an inter-BS transfer costs less than a backhaul fetch, but its size depends on the ratio of the two costs and on how often participants meet the users they could serve, which links the people axis to the place axis (Section~\ref{sec:VI_place}). Section~\ref{sec:IX_evaluation} illustrates the argument on the UCM.
+
+To our knowledge, as of November 2026, no work in Table~\ref{tab:people} or found by our searches prices user-side sharing with the SP's coordination decision as an input: incentive models fix the BS cache, and coordination models ignore user devices. A joint model would let the SP decide, for a given budget, whether the next unit of cost goes to inter-BS capacity or to rewards, which is the decision an operator~faces.
+
+\emph{Auctions and verifiable incentives (2021--2026).} Recent incentive designs use auctions and ledgers instead of posted prices. Zhou~\emph{et~al.} recruit D2D helpers by a reverse auction with a Vickrey--Clarke--Groves payment and learn the caching policy with a deep Q-network, evaluated on real mobility traces~\cite{zhou2021idqnm}. Song~\emph{et~al.} subsidize online edge caching through a series of auctions and prove an approximation ratio for each auction, a competitive ratio for the long-term social cost, truthfulness, and individual rationality~\cite{song2022auction}. Wang~\emph{et~al.} record the contributions of collaborating edge nodes on a blockchain and use them to reward cooperation in joint caching and offloading~\cite{wang2023blockchain}. Compared with the Stackelberg and contract designs above, these mechanisms make truthfulness or verifiability explicit, but none of them models the SP's coordination of its own caches as an input to the~reward.
+
+\emph{Open technical disagreements.} The incentive literature differs on what to reward: the act of caching, the content actually served, or the traffic saved. Rewards for caching are simple to verify but leave free riding unpriced, while rewards for delivery need trusted accounting of D2D transfers. Models also differ on whether users respond once to a posted reward, as in Stackelberg and contract designs, or adapt over time, as in evolutionary models, and the two can predict different participation levels for the same~reward.
+
+\subsection{Lessons for the people axis}
+From the literature: first, SP-side cooperation is the cheaper lever when the SP owns enough storage, because the SP can enforce it and pays only for inter-BS traffic. Second, user-side cooperation adds capacity that grows with the number of users, but its value depends on participation, contact opportunities, and the share of benefit that free riders take. Third, the incentive models grew from two-party Stackelberg games to contracts under private information and evolutionary dynamics in large populations, but few include mobility or learned popularity. Section~\ref{subsec:res_people} illustrates the first lesson on the UCM.
+
+\begin{table*}[t]
+\centering
+\caption{Representative works on the people axis.}
+\label{tab:people}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}cllll@{}}
+\toprule
+Work & Year & Side & Players & Mechanism & Evidence \\
+\midrule
+Shanmugam~\emph{et~al.}~\cite{shanmugam2013femtocaching} & 2013 & SP & Helpers of one SP & Submodular placement over a matroid & Analysis \\
+Golrezaei~\emph{et~al.}~\cite{golrezaei2013femtocaching} & 2013 & User & Devices, helpers & D2D collaboration & Architecture study \\
+Tadrous~\emph{et~al.}~\cite{tadrous2015proactive} & 2015 & Both & SP, subscribers & Proactive download, demand shaping & Analysis \\
+Hosny~\emph{et~al.}~\cite{hosny2015marketplace} & 2015 & User & Carrier, users & Peer-to-peer trading, dynamic pricing & Analysis \\
+Alotaibi~\emph{et~al.}~\cite{alotaibi2015game} & 2015 & Both & Carrier, users & Stackelberg pricing with trading & Analysis \\
+Chen~\emph{et~al.}~\cite{chen2016d2dstackelberg} & 2016 & User & BS, user terminals & Stackelberg rewards & Analysis, simulation \\
+Shen~\emph{et~al.}~\cite{shen2016stackelberg} & 2016 & SP & Operator, content providers & Stackelberg cache pricing & Analysis \\
+Hamidouche~\emph{et~al.}~\cite{hamidouche2016contracts} & 2016 & SP & Operator, content providers & Contract theory & Analysis, simulation \\
+Poularakis~\emph{et~al.}~\cite{poularakis2016multicast} & 2016 & SP & Small cells of one SP & Multicast-aware placement & Approximation, simulation \\
+Tadrous~\emph{et~al.}~\cite{tadrous2016pricing} & 2016 & Both & SP, users & Smart pricing with proactive caching & Analysis \\
+Gabr~\emph{et~al.}~\cite{gabr2018content,gabr2019social} & 2018, 2019 & User & Socially tied users & Delivery and placement policies & Analysis, numerical \\
+Qiao~\emph{et~al.}~\cite{qiao2020drl} & 2020 & SP & Macro cell, RSUs, vehicles & Cooperative caching by DDPG & Simulation \\
+Li~\emph{et~al.}~\cite{li2021evolutionary} & 2021 & User & Large user population & Evolutionary game & Analysis, simulation \\
+Zhou~\emph{et~al.}~\cite{zhou2021idqnm} & 2021 & User & D2D helpers, CSP & Reverse auction, DQN & Trace simulation \\
+Abolhassani~\emph{et~al.}~\cite{abolhassani2022single} & 2022 & SP & Edge caches of one SP & Multicast refresh of dynamic content & Analysis, simulation \\
+Song~\emph{et~al.}~\cite{song2022auction} & 2022 & SP & Edge caches, providers & Online auctions with subsidies & Analysis, simulation \\
+Wang~\emph{et~al.}~\cite{wang2023blockchain} & 2023 & SP & Collaborating edge nodes & Blockchain incentives, federated DRL & Simulation \\
+\bottomrule
+\end{tabular*}
+\end{table*}

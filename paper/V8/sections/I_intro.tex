@@ -1,0 +1,115 @@
+\section{Introduction}
+\label{sec:I_intro}
+
+Mobile networks carry more data every year, and most of it is video. Ericsson expected video to make up about 76\% of global mobile data traffic by the end of 2025, and it forecasts total mobile network traffic, including fixed wireless access, to grow from 197~EB to 482~EB per month between 2025 and 2031~\cite{ericsson2025nov}. Much of this demand is redundant. A small set of popular items is requested by many users within a short window, so the same bits cross the same backhaul links again and again. Storage at the edge is cheap compared with spectrum and backhaul capacity, and caching popular items close to users turns that cheap storage into lower latency and lighter backhaul load~\cite{paschos2018role,bastug2014living}.
+
+\subsection{From reactive storage to meaning-aware caching}
+\label{subsec:evolution}
+Edge caching started from the reactive caches of the web and of content delivery networks. A reactive cache stores an item when a user requests it and evicts an older item by a rule such as least recently used (LRU) or least frequently used (LFU). A reactive cache needs no prediction, but it learns only from the requests it sees, and a base station or a device serves a small population~\cite{leconte2016placing}. This limit is one reason why the wireless literature turned to proactive placement, and reactive policies remain the baseline for proactive and learned policies~\cite{zhong2018drl,maher2023dlce}.
+
+Wireless edge caching then moved through several stages, each of which added a question about the cache decision. The first asked how much caching can deliver in principle. FemtoCaching showed that small helper nodes with storage, placed under a macro cell, can serve a large part of the video demand that would otherwise use the backhaul~\cite{shanmugam2013femtocaching}, and Golrezaei~\emph{et~al.} extended the idea to user devices that exchange cached files over short D2D links~\cite{golrezaei2013femtocaching}. Maddah-Ali and Niesen showed that coded delivery turns local storage into a global multicast gain~\cite{maddahali2014fundamental}, and Ji, Caire, and Molisch proved that in single-hop D2D networks the spatial reuse gain and the coded multicast gain give the same throughput scaling and do not add up~\cite{ji2016fundamental}. These results set the limits that later work tries to~reach.
+
+The second stage asked how to fill caches before requests arrive. Ba\c{s}tu\u{g}, Bennis, and Debbah framed \emph{proactive} caching for 5G small cells: content is cached off peak from estimated popularity and user correlations, and social ties seed D2D dissemination~\cite{bastug2014living}. Serving predictable demand ahead of time yields diversity and multicast gains~\cite{tadrous2013diversity}, and popularity prediction has since grown into its own field~\cite{wang2020dlcaching,nomikos2021rl}. The third stage asked who pays for storage and who shares it. Base station caches belong to the service provider (SP), which can coordinate them, while device caches belong to users, who share only if they gain from it. Stackelberg games, contract theory, and pricing became the standard tools for this question~\cite{luong2017economic,tadrous2016pricing,chen2016d2dstackelberg,shen2016stackelberg,hamidouche2016contracts}. The fourth stage asked where users are. The set of caches a moving user can reach changes over time, and a D2D transfer succeeds only if two devices stay in range long enough, a constraint that vehicular networks make severe for roadside units serving fast-moving cars~\cite{dziyauddin2021vec,hosny2016impact,hosny2016centralized,alnagar2019city,alnagar2022ojvt}.
+
+The most recent stage asks what counts as a hit. Semantic and task-oriented communication moves the goal from delivering exact bits to delivering the meaning a task needs~\cite{gunduz2023beyond}. A request can then be served by an item that is close enough in meaning, and caches can hold knowledge bases, models, and large language model (LLM) responses in addition to files~\cite{strinati2021beyond,yu2023semcache}. When the cache controller runs on a microcontroller, its memory and energy budgets also enter the design; fitting learned models into such budgets is the subject of tiny machine learning (TinyML)~\cite{capogrosso2024tinyml,abushahla2025qnn}.
+
+\subsection{Why the four questions must be studied together}
+We call the questions of these stages \emph{time} (when is an item requested), \emph{people} (who stores, shares, and pays), \emph{place} (where is the user, and which caches can it reach), and \emph{meaning} (what counts as a hit), with the fundamental limits of the first stage as their common background. Each research line usually fixes the other three questions at simple defaults. Prediction studies often assume a single static cache with exact matching, incentive studies take popularity as known, mobility studies ignore what users are willing to share, and semantic caching studies assume a fixed popularity. A real cache decision answers all four at once, and the answers interact:
+\begin{itemize}
+\item A placement tuned for slow pedestrians can lose most of its D2D benefit at vehicular speeds, because contacts end before a transfer completes, so the value of a better popularity predictor depends on mobility.
+\item An SP that already coordinates its base station caches gains less from paying users to share over D2D, so the best reward level depends on what the SP does.
+\item A semantic cache serves many requests with similar items, which weakens the link between exact popularity and hit ratio and changes the value of accurate prediction.
+\end{itemize}
+None of these effects is visible when each line is reviewed under its own system model, and a designer who combines results from different lines cannot tell whether they still hold together.
+
+\subsection{Related surveys and scope}
+\label{subsec:scope}
+Table~\ref{tab:surveys} compares this article with the closest surveys and tutorials. For each one it gives the organizing principle, how deep it goes on the four questions, which topics it treats only briefly or not at all, and what this article adds to it.
+
+The general surveys and tutorials organize caching by research area~\cite{paschos2018role}, by placement and delivery~\cite{li2018cellularsurvey}, by where, what, and how to cache~\cite{li2024edgesurvey}, or by objective and method in mobile edge computing~\cite{khan2024mec}; two place caching within a larger system, together with computing~\cite{wang2018ncc} or with the radio access and core networks~\cite{parvez2018latency}. The learning-based surveys go deep on the time question and treat cooperation and mobility as settings~\cite{wang2020dlcaching,nomikos2021rl}, and the video survey of Jedari~\emph{et~al.} covers cooperation and recommendation-aware caching for one content type~\cite{jedari2021video}. The remaining surveys each cover one axis, mobility~\cite{dziyauddin2021vec}, economics~\cite{luong2017economic}, or semantics~\cite{gunduz2023beyond,yang2023semcom,chaccour2025lessdata,qu2025mei4llm,zhang2025semedge}, or the devices that run learned models~\cite{capogrosso2024tinyml}; the semantic and device surveys do not treat the caching of general~content.
+
+Three gaps follow. First, none of these surveys covers time, people, place, and meaning together. Second, cooperation is usually reviewed from one side, either the SP coordinating its base stations or users sharing over D2D, and the coupling between the two sides receives little attention. Third, the surveys compare works within an axis, so a reader cannot tell what the literature knows about how a design choice on one axis changes the value of a choice on another. This article trades depth per axis for this cross-axis~view.
+
+The closest surveys show the difference. Yao, Han, and Ansari~\cite{yao2019mec}, the earlier survey of this topic in IEEE Communications Surveys \& Tutorials, organize mobile edge caching by where caches sit and by the placement, delivery, and management phases. Li~\emph{et~al.}~\cite{li2024edgesurvey} and Khan~\emph{et~al.}~\cite{khan2024mec} classify caching schemes by where, what, and how to cache, or by objective and method; a reader learns which techniques exist for each decision, but not which decisions interact. Jedari~\emph{et~al.}~\cite{jedari2021video} cover cooperation and recommendation-aware caching for video, which touches two of our axes for one content type, and the semantic surveys~\cite{yang2023semcom,chaccour2025lessdata,zhang2025semedge} cover the meaning axis without the classical caching literature. The ``where, what, and how'' of Li~\emph{et~al.} is close to our four questions; this article adds the coupling of each pair of axes as reported in the coded literature (Section~\ref{sec:synthesis}), the semantic hit rule as an axis of its own, and illustrations of selected couplings under shared~assumptions.
+
+\begin{table*}[t]
+\centering
+\caption{Comparison with related surveys and tutorials, ordered by year. Entries summarize each survey's abstract, contents, and headings; ``limited or no treatment'' marks topics that are absent or appear only as context. Semantic matching is listed only for surveys published after it became a wireless topic (2022 on).}
+\label{tab:surveys}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{76.9pt}>{\raggedright\arraybackslash}p{122.2pt}>{\raggedright\arraybackslash}p{101.9pt}>{\raggedright\arraybackslash}p{90.6pt}>{\raggedright\arraybackslash}p{106.3pt}@{}}
+\toprule
+Survey (year) & Organizing principle & Depth on time / people / place\newline / meaning & Limited or no treatment (relative to this article) & What this article adds \\
+\midrule
+Paschos~\cite{paschos2018role} (2018) & Research areas: limits, coded caching, edge caching, economics & Broad on all but meaning & Learned prediction at scale & Cross-axis comparison in one model; meaning axis \\
+Li, Zhao,\newline Blum~\cite{li2018cellularsurvey} (2018) & Placement versus delivery in\newline cellular networks & Place and people (cooperative delivery); analytical & Incentives, drift & Drift and incentive coupling; numerical comparison \\
+Wang~\cite{wang2018ncc} (2018) & Integration of networking,\newline caching, computing & People (SP side);\newline system frameworks & User incentives, mobility & Caching decision isolated from computing; axes compared \\
+Parvez~\cite{parvez2018latency} (2018) & Latency budget: RAN, core, caching & Caching as one latency tool & Prediction, incentives & Caching-specific design choices and their interactions \\
+Yao, Han,\newline Ansari~\cite{yao2019mec} (2019) & Caching locations and phases (placement, delivery, management) & Time, people, place by location & Incentive coupling; cross-phase couplings & Couplings between axes graded by evidence \\
+Luong~\cite{luong2017economic} (2019) & Economic and pricing models for 5G resource management & People in depth (pricing, auctions, contracts) & Prediction, mobility & Incentives coupled to SP coordination and mobility (RQ2) \\
+Wang,\newline Friderikos~\cite{wang2020dlcaching} (2020) & Deep learning by network hierarchy & Time in depth & Incentives, contact model & Value of prediction vs.\ adaptive reactive policies (RQ1) \\
+Jedari~\cite{jedari2021video} (2021) & Video caching, analytics, delivery & Time, people; recommendation & Incentives, general (non-video) content & Semantic reuse for general items; fidelity accounting \\
+Dziyauddin~\cite{dziyauddin2021vec} (2021) & Vehicular offloading and caching & Place in depth & Prediction, economics & Contact rules vs.\ trajectories; speed--incentive coupling \\
+Nomikos~\cite{nomikos2021rl} (2022) & Reinforcement learning by node type & Time in depth; place as setting & Incentives & Same as for~\cite{wang2020dlcaching}, plus\newline drift-rate dependence \\
+G\"und\"uz~\cite{gunduz2023beyond} (2023) & Semantic and\newline task-oriented communication & Meaning\newline (physical/network layer) & Caching & Meaning as a cache-hit rule; capacity vs.\ fidelity (RQ4) \\
+Yang~\cite{yang2023semcom} (2023) & Semantic communication for the future Internet & Meaning; knowledge bases\newline as enabler & Caching policies, mobility & Knowledge caching within\newline edge caching \\
+Capogrosso~\cite{capogrosso2024tinyml} (2024) & TinyML learning techniques and tools & None of the four (devices) & Caching & Controller state of caching policies (Section~\ref{sec:VIII_devices}) \\
+Khan~\cite{khan2024mec} (2024) & MEC caching schemes by objective and method & Time, people & Incentive coupling, meaning, common model & Shared metrics and stated assumptions per line \\
+Li~\cite{li2024edgesurvey} (2024) & Where, what, and how to cache & Time, people & Incentives,\newline mobility, meaning & Four axes with their\newline interactions (RQ5) \\
+Chaccour~\cite{chaccour2025lessdata} (2025) & Knowledge-driven semantic communication networks & Meaning\newline (representation, reasoning) & Caching policies & Semantic hit rules and\newline their correctness \\
+Qu~\cite{qu2025mei4llm} (2025) & LLM training, inference, caching at~the~edge & Meaning (LLM-specific) & General content, cooperation, mobility & Semantic reuse within classical edge caching \\
+Zhang~\cite{zhang2025semedge} (2025) & Semantic edge computing\newline and communication & Meaning, resources\newline (split computing) & Caching policies, incentives & Caching as the link\newline between the two \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+This article surveys the literature on wireless edge caching from 2009, the year of one of the first formulations of similarity caching~\cite{chierichetti2009similarity}, whose older roots Section~\ref{sec:VII_meaning} traces, to November 2026. It covers reactive and proactive caching policies, popularity prediction and online learning, freshness, cooperation and incentives, mobility, semantic and approximate caching, service and model caching, and the resource constraints of the cache controller, together with the earlier results on caching limits that these lines build on. Its subject is content caching, that is, which items to store where and when, and what counts as a hit. Radio-layer delivery schemes, such as coded multicasting and cache-aided transmission at the physical layer, change how cached content is delivered rather than which content is cached; they are covered by the tutorial of Paschos~\emph{et~al.}~\cite{paschos2018role} and the survey of cache-aided non-orthogonal multiple access~\cite{bepari2023noma}, and we cite their limit results only where content-level work builds on them. Wired content delivery and information-centric networks are also outside the scope, but a few policies from storage systems and content delivery networks (ARC, LRU-K, TinyLFU, LRB) are reviewed as baselines because wireless edge caches can run them, and LLM response caches are reviewed because they define the semantic hit rule. It assumes familiarity with probability and optimization at the level of a graduate course in communication~networks.
+
+\subsection{Research questions and contributions}
+The article is organized around five research questions (RQs), one per axis and one for their interaction.
+\begin{itemize}
+\item[RQ1] \emph{Time.} How much hit ratio does popularity prediction buy over reactive caching, simple and adaptive, as popularity drifts faster, and how much of it survives when the predictor must fit in a small memory?
+\item[RQ2] \emph{People.} When does cooperation pay for the SP and for users, and how do SP-side and user-side cooperation interact?
+\item[RQ3] \emph{Place.} How do speed, radio range, and transfer time bound the value of D2D caching, and when does mobility-aware placement help?
+\item[RQ4] \emph{Meaning.} How much effective cache capacity does semantic matching add, and what does it cost in fidelity, wrong reuse, and index storage?
+\item[RQ5] \emph{Interaction.} Which pairs of axes have been studied together, and under which conditions do they reinforce or substitute for each other?
+\end{itemize}
+To answer them, the article makes four contributions. The first two are survey contributions; the third provides a tool that illustrates them.
+\begin{enumerate}
+\item \emph{A taxonomy along four axes.} We organize edge caching research by time, people, place, and meaning, with the resources of the cache controller as a layer under all four, and place each reviewed work on the axis of its main contribution and the model element it changes.
+\item \emph{A cross-axis synthesis.} We code every reviewed work by the axes it models and its evidence, and for each pair of axes we collect what the published literature reports about their coupling, which works report it, and how strong the evidence is (Section~\ref{sec:synthesis}, Table~\ref{tab:pairs}). This is the main contribution: it shows that the couplings of people with time and with place, and of meaning with computation, are well studied, while those of meaning with people and with place rest on a few works.
+\item \emph{A unified model and controlled illustrations.} We restate representative formulations of each research line in one unified caching model (UCM), whose layers can be switched on and off (Table~\ref{tab:special} states what each mapping preserves and leaves out), and use it to illustrate RQ1 to RQ5 with seeded simulations and confidence intervals. Each main illustration is tested against a control experiment that changes the assumption most likely to drive it, and two are checked on public data: a movie-rating request trace~\cite{dooms2013movietweetings} for prediction and two sentence-pair benchmarks~\cite{cer2017sts,wang2019glue} with standard sentence encoders~\cite{reimers2019sbert} for semantic reuse. The results are illustrations under stated assumptions, not general laws; details are in Sections~\ref{sec:II_background} and~\ref{sec:IX_evaluation}, and code, data scripts, and seeds are released.
+\item \emph{Design guidelines and a research agenda.} We turn the review and the illustrations into seven guidelines, each marked by the type of evidence behind it, and list open problems that cross the axes.
+\end{enumerate}
+
+\subsection{Survey methodology and organization}
+We searched IEEE Xplore, Scopus, the ACM Digital Library, and arXiv, and used Google Scholar to follow citations forward and backward. We built one query family per axis and one for the cache controller (for example, ``edge caching'' combined with ``popularity prediction'', ``incentive'', ``mobility'' or ``contact'', ``semantic'' or ``similarity'', and ``TinyML'' or ``microcontroller''), covering 2009 to 2026 with the last searches run in November 2026, and cite earlier foundational results where later work builds on them. A work was included if it states a system model and reports an evaluation by analysis, simulation, or testbed; position papers are cited only in the open problems. Content delivery and storage-system studies without a wireless edge were excluded, except for the replacement and admission policies used as baselines and the LLM caches that define the semantic hit rule (Section~\ref{subsec:scope}). We did not record per-database hit counts, so we do not report a screening flow; we report instead the year distribution of the cited works. Each included work was coded by its main axis, every axis its model contains, and its type of evidence, by the rules of Section~\ref{subsec:coding}; the coding of every cited work is released with the code and listed in Table~\ref{tab:codes}. Of the 150 cited works, 13 appeared before 2010, 38 between 2010 and 2017, 49 between 2018 and 2021, and 50 between 2022 and 2026. Three are preprints, marked as such in the reference list and in the text where a claim rests on one. The representative works in Tables~\ref{tab:time} to~\ref{tab:meaning} were selected by three rules applied together: each technique family on an axis is represented, the most cited work of a family is preferred, and recent work (2021 to 2026) is added where it changes the system model or the evidence. Our own works appear where these rules select them, and Section~\ref{sec:synthesis} relies on independent groups wherever they report the same coupling. The review is narrative rather than systematic: the axes were chosen to organize the literature and were not derived from it, and statements that a topic has no prior work mean that our searches, last run in November 2026, did not find one.
+
+Section~\ref{sec:III_unified} presents the taxonomy, and Fig.~\ref{fig:taxonomy} maps it to the sections of the article. Sections~\ref{sec:IV_time} to~\ref{sec:VIII_devices} review the four axes and the resource constraints of the cache controller, and Section~\ref{sec:synthesis} synthesizes what the literature reports about their couplings. Section~\ref{sec:II_background} restates the reviewed formulations in the UCM, Section~\ref{sec:IX_evaluation} uses it to illustrate RQ1 to RQ5, Section~\ref{sec:X_guidelines} states design guidelines, Section~\ref{sec:XI_open} discusses open problems, and Section~\ref{sec:XII_conclusion} concludes. Table~\ref{tab:acronyms} lists the~acronyms.
+
+\begin{table*}[t]
+\footnotesize
+\centering
+\caption{List of acronyms.}
+\label{tab:acronyms}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\textwidth}{@{}ll@{\extracolsep{\fill}}ll@{\extracolsep{\fill}}ll@{}}
+\toprule
+Acronym & Meaning & Acronym & Meaning & Acronym & Meaning \\
+\midrule
+ARC & Adaptive replacement cache & IIoT & Industrial Internet of Things & RAN & Radio access network \\
+BS & Base station & IoV & Internet of vehicles & RL & Reinforcement learning \\
+CDN & Content delivery network & LEO & Low-earth-orbit & RQ & Research question \\
+D2D & Device-to-device & LFU & Least frequently used & RSU & Roadside unit \\
+DDPG & Deep deterministic policy gradient & LLM & Large language model & SP & Service provider \\
+DQN & Deep Q-network & LRB & Learning relaxed Belady & STS & Semantic textual similarity \\
+DRL & Deep RL & LRU & Least recently used & TinyLFU & Tiny LFU admission \\
+ESN & Echo state network & LRU-K & LRU over the last $K$ references & TinyML & Tiny machine learning \\
+EWMA & Exponentially weighted moving average & MARL & Multi-agent RL & UAV & Unmanned aerial vehicle \\
+FIFO & First-in-first-out & MEC & Multi-access edge computing & UCM & Unified caching model \\
+GRU & Gated recurrent unit & PPP & Poisson point process &  &  \\
+\bottomrule
+\end{tabular*}
+\end{table*}

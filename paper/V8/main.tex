@@ -1,0 +1,81 @@
+\documentclass[5p,twocolumn]{elsarticle}
+\usepackage{times}
+\usepackage{tikz}\usetikzlibrary{positioning,fit,backgrounds,arrows.meta,calc}
+\usepackage{amsmath,amssymb,amsfonts,graphicx,booktabs,array,tabularx,xcolor,url,longtable}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\usepackage[hidelinks]{hyperref}
+\usepackage{etoolbox}\AtBeginEnvironment{table}{\footnotesize}\AtBeginEnvironment{table*}{\footnotesize}
+\newcommand{\SP}{\mathrm{SP}}
+\raggedbottom
+\frenchspacing
+% No hyphenation, no breaks at explicit hyphens, and no very short last lines
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\emergencystretch=2em
+\AtBeginDocument{\setlength{\parfillskip}{0pt plus 0.5\linewidth}}
+\renewcommand{\figurename}{Fig.}
+\makeatletter
+\AtBeginDocument{\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip\footnotesize
+  \sbox\@tempboxa{#1. #2}%
+  \ifdim \wd\@tempboxa >\hsize
+    #1. #2\par
+  \else
+    \global \@minipagefalse
+    \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}}
+\makeatother
+\tikzset{every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}}}
+\journal{Journal of Network and Computer Applications}
+\begin{document}
+\begin{frontmatter}
+\title{From Classical to Semantic Caching: A Survey of Content Caching at the Wireless Edge}
+\author[aua]{Sameh Hosny\corref{cor1}}
+\ead{sameh.hosny@aua.am}
+\author[gu]{John Tadrous}
+\ead{tadrous@gonzaga.edu}
+\cortext[cor1]{Corresponding author.}
+\affiliation[aua]{organization={Department of Electrical and Computer Engineering, American University of Armenia},
+            city={Yerevan},
+            country={Armenia}}
+\affiliation[gu]{organization={Department of Electrical and Computer Engineering, Gonzaga University},
+            city={Spokane},
+            postcode={99258},
+            state={WA},
+            country={USA}}
+\begin{abstract}
+Wireless edge caching stores content at base stations, user devices, vehicles, and aerial or satellite nodes so that repeated requests are served close to users. Its literature splits into streams that predict \emph{when} items are requested, decide \emph{who} stores and shares content through service-provider (SP) coordination, device-to-device (D2D) sharing, and incentives, account for \emph{where} users move, and redefine \emph{what} counts as a hit through semantic matching. This article surveys these four axes (time, people, place, and meaning), with the resources of the cache controller as a cross-cutting layer, from 2009 to November 2026. Its main contribution is a cross-axis synthesis: every reviewed work is coded by the axes it models and its type of evidence, and for each pair of axes the article reports how many works study the coupling, what they find, and how strong that evidence is. A unified caching model (UCM) restates representative formulations of each stream under explicit assumptions to illustrate selected couplings, with checks on a public request trace and two sentence-pair benchmarks. The illustrations suggest that a fixed similarity threshold reuses many wrong answers even with standard sentence encoders, and that whether semantic matching and coordination reinforce each other depends on how much edge storage there is per semantic class. We derive guidelines that separate literature evidence from illustration and outline open problems.
+\end{abstract}
+\begin{keyword}
+Edge caching \sep Proactive caching \sep Device-to-device \sep Mobility \sep Incentives \sep Semantic caching \sep Survey
+\end{keyword}
+\end{frontmatter}
+\input{sections/I_intro}
+\input{sections/III_unified}
+\input{sections/IV_time}
+\input{sections/V_people}
+\input{sections/VI_place}
+\input{sections/VII_meaning}
+\input{sections/VIII_devices}
+\input{sections/IXa_synthesis}
+\input{sections/II_background}
+\input{sections/IX_evaluation}
+\input{sections/X_guidelines}
+\input{sections/XI_open}
+\input{sections/XII_conclusion}
+
+\section*{CRediT authorship contribution statement}
+\textbf{Sameh Hosny:} Conceptualization, Methodology, Software, Investigation, Formal analysis, Visualization, Writing -- original draft. \textbf{John Tadrous:} Conceptualization, Methodology, Validation, Supervision, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+The code, data, results, and coding of all works are available at \url{https://github.com/sshawky78AUA/semantic-edge-caching-survey}.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used Claude (Anthropic) in all sections of the article in order to draft and edit text, check bibliographic metadata, draft the codes of the reviewed works, and write the simulation and data-analysis code. After using this tool, the authors reviewed and edited the content as needed, checked every reference against its published record and every reported result by rerunning the released code, and take full responsibility for the content of the published article.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+\end{document}

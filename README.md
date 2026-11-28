@@ -139,6 +139,7 @@ The design and parameter choices are explained in `sim/SIMULATION_PLAN.md`.
 | `sim/figs2.py`, `sim/tables.py` | Figures and table values from the stored results |
 | `sim/res*.json` | Raw per-run results of every point, with means and 95% confidence intervals |
 | `figs/` | The simulation figures of the article (vector PDF) |
+| `paper/V8/` | LaTeX source and PDF of the article as submitted (V8) |
 | `review/cited_works.csv` | Every cited work with year, venue, preprint flag, citing sections, and its code for the synthesis of Section 8 and Table 8 (main axis, axes T/P/L/M/R, evidence A/S/D/X/N) |
 
 ## Data for the checks on public data

@@ -1,0 +1,262 @@
+\section{Illustrations of selected couplings on the UCM}
+\label{sec:IX_evaluation}
+
+This section uses the UCM to illustrate the research questions and three of the couplings of Table~\ref{tab:pairs}. Each experiment turns on one layer and sweeps the parameters that the corresponding literature varies, with the other layers at the base case of Table~\ref{tab:defaults}; a $2^5$ factorial experiment then turns the layers on together. Each main result is tested against a control experiment that changes the assumption most likely to drive it, and two results are checked on public data. The results show which effects can arise under the stated assumptions and how large they can be, not how large they are in a given~network.
+
+\subsection{Protocol}
+\label{subsec:protocol}
+Table~\ref{tab:experiments} lists the experiments. The factorial experiment E5 sets one factor per axis to a low and a high level and runs all $2^5=32$ combinations; E5b repeats it with EWMA as the low level of the time factor. Every configuration of E1 to E5 is run 30 times with seeds 0 to 29, and the control experiments use the same 30 seeds or the first 20 of them, as their captions and tables state; each run discards $E_0=3$ warm-up epochs. The same seeds are used for every policy within an experiment (common random numbers), so compared policies see the same catalog, demand, and movements. Figures report the mean with a 95\% confidence interval of $\pm1.96$ standard errors, and regrets and factorial effects are computed per seed and then averaged. For $\rho^\star$, the 95\% interval comes from 1000 bootstrap resamples of the seeds. Experiments E2 to E5 use the EWMA estimator unless stated otherwise. In E5, the main effect of a factor is the mean hit ratio over the 16 cells at its high level minus the mean over the 16 cells at its low level. A two-way interaction is half the difference between the effect of one factor at the high and at the low level of the other, $I_{AB}/2$ with $I_{AB}=\bar h_{++}-\bar h_{+-}-\bar h_{-+}+\bar h_{--}$. Because the hit ratio is bounded by one, we also report interactions on the logarithm of the miss ratio, where independent effects that each cut the misses by a fixed factor add, and give them with the sign flipped, so that a positive interaction means reinforcement on both scales; an interaction that appears on the hit ratio but not on this scale reflects saturation rather than synergy.
+
+\begin{table*}[!t]
+\footnotesize
+\centering
+\caption{Experiments on the UCM. All other parameters are at the base case of Table~\ref{tab:defaults}; ``Runs'' is the number of seeded runs per configuration.}
+\label{tab:experiments}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{12pt}>{\raggedright\arraybackslash}p{198pt}>{\raggedright\arraybackslash}p{121pt}>{\raggedright\arraybackslash}p{115pt}c@{}}
+\toprule
+Exp. & RQ & Varied & Compared policies & Metrics & Runs \\
+\midrule
+E1 & 1 & $\delta\in[0,0.3]$; $\gamma\in\{0.6,0.8,1\}$; $M\in[10,400]$ at $\delta=0.1$ & Oracle, last epoch, window, EWMA, bounded EWMA & $h$, regret & 30 \\
+E1r & 1 & $\delta\in[0,0.3]$; temporal locality $0$ or $0.5$;\newline $\rho=0$, independent BSs & Oracle and EWMA, pooled\newline or per cell; LRU, LFU,\newline aged LFU, TinyLFU-style & $h$ & 30, 20 \\
+E1t & 1 & $T\in\{10,40\}$ slots per epoch; $M\in[20,800]$ at $F=800$ & Oracle, last epoch, window, EWMA, bounded EWMA & $h$, regret & 20 \\
+E2 & 2 & $\rho\in\{0,0.1,\dots,1\}$; $v\in\{2,10\}$~m/s & Independent and coordinated\newline BSs, with D2D & $h$, $J_{\SP}$, $\bar d$ by group & 30 \\
+E2f & 2 & $\rho\in\{0,0.05,\dots,1\}$; $v\in\{2,10\}$~m/s & As E2 & $\rho^\star$ with bootstrap CI & 30 \\
+E2r & 2 & Costs Beta(2,5) or Beta(5,2); $\kappa\in\{2,8\}$; $\gamma\in\{0.6,1\}$ & As E2 & $\rho^\star$ with bootstrap CI & 20 \\
+E3 & 3 & $v\in[0,30]$~m/s; mean-speed or trajectory contact rule (E3t) & Proportional, tuned to 0.5~m/s, mobility-aware placement & $h$, $h_0$, $h_1$ & 30, 20 \\
+E4 & 4 & $\tau\in[0.7,1]$; $C_{\mathrm b}\in\{10,20,40\}$; index slots $\{0,2,4\}$ & Independent BSs;\newline coordinated BSs at $C_{\mathrm b}=20$ & $h$ split into exact, same-class, wrong; $\bar\phi$, $\bar d$ & 30 \\
+E5 & 5 & $2^5$ factorial at $\delta=0.2$, $v=3$~m/s, low / high level: last epoch / oracle; $\rho=0.3$ / $1$; independent / coordinated BSs; proportional / mobility-aware; $\tau=1$ / $0.85$ & All 32 combinations; also at $\tau=0.8$ and $0.9$, and with EWMA as the low time level (E5b) & Main effects, two-way interactions on $h$, $-\log(1-h)$, $J_{\SP}$ & 30, 20 \\
+E5s & 5 & $K$, $C_{\mathrm b}$, class-correlated and cell-specific popularity & Semantic $\times$ coordination ($2\times2$) & Interaction & 20 \\
+E6r & 5 & $r=BC_{\mathrm b}/K$ from $1/4$ to $4$, by $K$ or by $C_{\mathrm b}$ & Semantic $\times$ coordination ($2\times2$) & Interaction on $h$ and $-\log(1-h)$ & 20 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\emph{Validation.} The simulator is checked against the closed forms of Section~\ref{sec:II_background}. With the oracle, $\delta=0$, no participants, and independent BSs, the measured hit ratio over 100 independent runs is $0.3884\pm0.0005$, against $0.3881$ from~\eqref{eq:topc} for $C_{\mathrm b}=20$. For $C_{\mathrm b}=10$ and $40$ the measured values are 0.2929 and 0.4963, against 0.2937 and 0.4980. LRU at $\delta=0$ reaches 0.218, against 0.2188 from the characteristic-time approximation (Section~\ref{subsec:time}). The usable neighbor counts agree with the border-corrected values of Section~\ref{subsec:place}, and the RQ3 results below show that D2D service under the mean-speed rule vanishes at $\pi r/(4t_f)$. Code, data scripts, parameters, seeds, and raw results are released at \url{https://github.com/sshawky78AUA/semantic-edge-caching-survey}. Claude (Anthropic) helped write the simulator, which the authors checked against these closed~forms.
+
+\subsection{Time: the value of prediction (RQ1)}
+\label{subsec:res_time}
+\emph{Prediction matters in proportion to drift} (Fig.~\ref{fig:e1}). The oracle keeps a hit ratio of 0.533 at every drift rate. Without drift, counting estimators come within 0.8 points of it (EWMA and window) or 2.0 points (last epoch), a gap due to sampling noise with about four requests per item and epoch. The regret of EWMA then grows almost linearly with drift, to 2.9 points at $\delta=0.05$, 5.3 at $\delta=0.1$, and 14.1 at $\delta=0.3$. This is the regime in which the learned predictors of Section~\ref{sec:IV_time} can earn their cost.
+
+\emph{The best simple estimator depends on drift and on the requests per item.} At low drift, EWMA and the window are best, because pooling epochs reduces noise. At $\delta=0.3$ the order reverses: the last-epoch estimator reaches 0.404, against 0.392 for EWMA and 0.382 for the window, because the lag of about one epoch in pooled counts costs more than the noise it removes. The crossover moves from $\delta\approx0.3$ at $\gamma=0.6$ to $\delta\approx0.1$ at $\gamma=1$, since a more concentrated demand loses more when its head is misplaced. It also moves with the number of requests per item and epoch: with two (E1t, $T=10$), last-epoch counts lose to EWMA up to $\delta=0.2$, and with eight ($T=40$) they win from $\delta\approx0.1$, since more requests make the newest counts reliable on their own. The crossover is therefore set by drift relative to the sampling rate, not by drift~alone.
+
+\emph{Good prediction needs little memory, relative to the catalog.} At $\delta=0.1$, a bounded EWMA with 80 counters reaches 0.474, or 99\% of the 0.479 of the unbounded estimator; with 40 counters it keeps 91\%, and with 10 counters 77\%. With the catalog doubled to $F=800$ (E1t), the hit ratio is 0.327, 0.355, 0.388, and 0.391 for $M=20$, 40, 80, and 160, against 0.393 unbounded, so the knee lies near $M=0.1F$ to $0.2F$ and the state grows with the catalog. The bounded estimator also counts the requests of each epoch before it truncates, which takes up to $F$ counters; the $4M$ bytes of Section~\ref{subsec:device} cover only the state kept between epochs. A summary such as Space-Saving or Count-Min (Section~\ref{sec:VIII_devices}) is the scalable way to keep that state~small.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_e1_time.pdf}
+\caption{Time axis (E1, RQ1). (a) Hit ratio versus the drift rate $\delta$ for the five estimators at $\gamma=0.8$. (b) Regret (oracle minus estimator hit ratio) versus $\delta$ for EWMA (solid) and the last epoch (dashed) at three skews $\gamma$. (c) Hit ratio of the bounded EWMA versus the number of counters $M$ at $\delta=0.1$ and $\gamma=0.8$; horizontal lines show the oracle and the unbounded EWMA. Other parameters as in Table~\ref{tab:defaults}; means over 30 seeds with 95\% confidence bands.}
+\label{fig:e1}
+\end{figure*}
+
+\emph{Proactive placement beats simple reactive caches, but not adaptive ones} (Fig.~\ref{fig:e1r}). Under independent requests, LRU stays at 0.218, 14.7 points below proactive placement from an EWMA estimate pooled over cells at $\delta=0.05$. Pooling the counts of all cells is worth about 2.7 points of this gap; the rest, about 12 points, is frequency counting against recency. Plain LFU never forgets and falls below LRU at high drift, but an LFU whose counts are halved every epoch beats the pooled EWMA at every $\delta>0$ (0.355 against 0.343 at $\delta=0.1$, 0.323 against 0.267 at $\delta=0.3$), and a TinyLFU-style admission cache behaves similarly. When half of the requests repeat a recent one, LRU rises to 0.363 and wins at high drift. The comparison mixes two differences: the reactive caches update at every request and the proactive ones once per epoch, and the hit ratio charges neither the placement traffic of proactive caching nor the per-miss fetches of reactive caching. Within these limits, the oracle stays above every reactive policy, so the value of proactive caching lies in prediction quality from information that past counts~lack.
+
+\emph{A sanity check on a real request trace.} We replayed the 921{,}398 timestamped ratings of the MovieTweetings data set~\cite{dooms2013movietweetings}, over 38{,}018 movies from 2013 to 2021, as requests to one cache. Ratings follow viewing and are sparse (about 290 per day), so this is a sanity check of the ranking, not a measurement of edge demand. Proactive policies fill the cache at the start of each epoch with the top $C$ items of their estimate (last epoch, three-epoch window, EWMA with weight 0.5, or the counts of the coming epoch for the oracle); reactive policies update at every request, and aged LFU and the TinyLFU-style cache halve their counts at every epoch boundary. With daily epochs there are fewer requests per epoch than distinct items, so the epoch oracle becomes trivial for $C=400$ (0.993); Table~\ref{tab:trace} therefore gives the hit ratio for weekly and four-weekly epochs. Plain LFU is worst, as on the UCM. The aged LFU cache beats every once-per-epoch estimator, by 2.3 to 11.5 points, the TinyLFU-style cache by 1.4 to 10.2 points, and with four-weekly epochs even LRU beats them. The epoch oracle, which knows the counts of the coming epoch, stays 3.4 to 15.0 points above the best reactive cache. With daily epochs and $C=100$, EWMA (0.421) is close to aged LFU (0.407), so the advantage of adaptive reactive caching grows with the epoch length. The trace thus agrees with the UCM's ranking: prediction pays only when it knows more than recent~counts.
+
+\begin{table}[t]
+\centering
+\caption{Hit ratio of one cache on the MovieTweetings request trace (38{,}018 items) for cache size $C$ and epoch length.}
+\label{tab:trace}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}cccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Weekly epochs} & \multicolumn{2}{c}{Four-weekly epochs} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Policy & $C=100$ & $C=400$ & $C=100$ & $C=400$ \\
+\midrule
+Epoch oracle & 0.508 & 0.739 & 0.476 & 0.660 \\
+Last epoch & 0.408 & 0.531 & 0.330 & 0.483 \\
+EWMA & 0.419 & 0.566 & 0.330 & 0.494 \\
+LRU & 0.352 & 0.527 & 0.352 & 0.527 \\
+LFU & 0.174 & 0.395 & 0.174 & 0.395 \\
+Aged LFU & 0.458 & 0.589 & 0.442 & 0.609 \\
+TinyLFU-style & 0.451 & 0.580 & 0.428 & 0.596 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_e1r_reactive.pdf}
+\caption{Proactive versus reactive BS caching (E1r, RQ1): hit ratio versus the drift rate $\delta$ for independent BS caches without user sharing ($\rho=0$), (a) under independent requests and (b) when half of the requests re-reference a recent one. Proactive estimators fill each cache once per epoch from the requests of all cells (pooled) or of its own cell; reactive policies update a cache at every request of its own cell. Other parameters as in Table~\ref{tab:defaults}; means over 30 seeds (20 for aged LFU, TinyLFU-style, and panel (b)) with 95\% confidence bands.}
+\label{fig:e1r}
+\end{figure}
+
+\subsection{People: cooperation and its price (RQ2)}
+\label{subsec:res_people}
+\emph{SP coordination is the larger and cheaper lever} (Fig.~\ref{fig:e2}). Without any user sharing, coordination raises the hit ratio from 0.366 to 0.580 and lowers the SP cost per request by 17\%, from 0.634 to 0.527, because the four BSs now hold 80 distinct items instead of 20 copies of the same ones. When all users share, coordination adds 14.8 points instead of 21.4, because devices already supply some of the items it adds. The gain is not an artifact of a common popularity: with cell-specific popularity ($\lambda_{\mathrm{cell}}=0.5$, E5s), coordination adds 17.9 points instead of these 14.8. At full participation, D2D sharing adds 13.8 points of hit ratio over independent BSs but only 7.1 points over coordinated ones. Coordination has already taken the items that devices would otherwise supply, so the two forms of cooperation substitute for each other (Section~\ref{sec:V_people}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_e2_people.pdf}
+\caption{People axis (E2, RQ2). (a) Hit ratio and (b) SP cost per request versus reward level $\rho$ for independent and coordinated BSs at 2 and 10~m/s; stars mark the optimal $\rho^\star$. (c) Latency of participants and free riders versus $\rho$ at 2~m/s. Other parameters as in Table~\ref{tab:defaults}; means over 30 seeds with 95\% confidence bands.}
+\label{fig:e2}
+\end{figure*}
+
+\emph{The reward has an optimum that falls with coordination and speed.} On a reward grid of step 0.05 with 30 seeds, the SP cost is minimized at $\rho^\star=0.35$ (95\% bootstrap interval $[0.35,0.40]$) for independent BSs at 2~m/s, 0.25 ($[0.15,0.25]$) at 10~m/s, 0.25 ($[0.10,0.30]$) for coordinated BSs at 2~m/s, and 0.10 ($[0.05,0.10]$) at 10~m/s; on this grid $\rho^\star$ falls strictly with coordination and with speed. Paying every user ($\rho=1$) costs more than paying none: 0.696 against 0.634 for a network without D2D. Coordination and speed both lower the optimum, because each lowers the saving that one more participant brings while the payment per participant stays the same, as~\eqref{eq:foc} predicts. Table~\ref{tab:rho} repeats the search on a reward grid of step 0.1 with 20 seeds under Beta-distributed costs, other reward scales, and other skews. There $\rho^\star$ ranges from 0 to 0.6 but never rises with coordination or with speed; ties occur (for example, $\gamma=1$ without coordination gives 0.3 at both speeds), and intervals such as $[0.1,0.1]$ partly reflect the grid. With coordination the cost curve is nearly flat at low rewards: the best reward saves at most 2\% of the cost against paying nobody, against 6.7\% for independent BSs at~2~m/s.
+
+\begin{table}[t]
+\centering
+\caption{Cost-minimizing reward $\rho^\star$ (bootstrap 95\% interval over 20 seeds, 30 for the base case) under independent (Ind.) and coordinated (Coord.) BSs.}
+\label{tab:rho}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}cccc@{}}
+\toprule
+ & \multicolumn{2}{c}{$v=2$~m/s} & \multicolumn{2}{c}{$v=10$~m/s} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Variant & Ind. & Coord. & Ind. & Coord. \\
+\midrule
+Base (uniform costs) & 0.4 [.3,\,.5] & 0.2 [.1,\,.3] & 0.2 [.2,\,.3] & 0.1 [.1,\,.1] \\
+Costs Beta(2,5) & 0.3 [.3,\,.3] & 0.2 [.2,\,.3] & 0.2 [.2,\,.3] & 0.2 [.0,\,.2] \\
+Costs Beta(5,2) & 0.6 [.6,\,.6] & 0.4 [.0,\,.5] & 0.5 [.0,\,.6] & 0.0 [.0,\,.4] \\
+$\kappa=2$ & 0.6 [.5,\,.6] & 0.4 [.3,\,.4] & 0.4 [.3,\,.5] & 0.1 [.1,\,.3] \\
+$\kappa=8$ & 0.2 [.2,\,.2] & 0.1 [.1,\,.1] & 0.1 [.1,\,.2] & 0.1 [.0,\,.1] \\
+$\gamma=0.6$ & 0.3 [.3,\,.4] & 0.2 [.2,\,.2] & 0.2 [.2,\,.3] & 0.1 [.0,\,.2] \\
+$\gamma=1.0$ & 0.3 [.2,\,.4] & 0.1 [.1,\,.2] & 0.3 [.1,\,.4] & 0.1 [.0,\,.1] \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\emph{Free riders take most of the benefit.} With independent BSs at 2~m/s and $\rho=0.5$, participants see a mean latency of 61.1~ms and non-participants 63.6~ms, against 70.7~ms without D2D. Non-participants thus receive about three quarters of the latency gain of the users who are paid, because a neighbor's copy serves them as well as it serves a participant; with coordination the share is similar, 3.3~ms of gain against 4.7~ms. This follows from the model's choice to serve non-participants over D2D (Section~\ref{subsec:people}); an SP that serves D2D only to participants would remove the externality at the cost of fewer D2D hits. The cost $J_{\SP}$ also leaves out the latency that users gain, so a welfare objective would place $\rho^\star$ higher.
+\subsection{Place: speed, contacts, and placement (RQ3)}
+\label{subsec:res_place}
+\emph{Under the mean-speed rule, D2D service vanishes at the predicted cutoff} (Fig.~\ref{fig:e3}). With static users, D2D serves 11.5\% of requests under proportional placement and 12.9\% under mobility-aware placement. The share falls steadily as speed grows, to 7.3\% and 8.5\% at 3~m/s and to 3.1\% for both rules at 10~m/s, and above $\pi r/(4t_f)\approx15.7$~m/s it is zero. The cutoff is a consequence of the rule, which assumes that every pair separates at the mean relative speed. Under the trajectory rule, which checks whether a pair is still in range $t_f$ later, the D2D share with mobility-aware placement is 11.5\%, 10.1\%, 8.7\%, and 6.7\% at 1.4, 3, 6, and 10~m/s, against 10.6\%, 8.5\%, 5.9\%, and 3.1\% under the mean-speed rule, and it stays near 0.6\% between 15 and 30~m/s, carried by pairs that move in similar directions. Because the trajectory rule uses future positions, it is an optimistic, genie-aided upper bound for delivery within one contact, and the two rules bracket what a realistic contact predictor can achieve. The mean-speed rule is thus conservative, increasingly so with speed, and the qualitative result survives the change of rule: under one-contact delivery D2D value falls steeply with speed and becomes marginal at vehicular speeds, unlike the delay-tolerant regime~of~\cite{wang2018exploiting}.
+
+\emph{Knowing the speed pays most when D2D is gone.} Mobility-aware placement raises the hit ratio over proportional placement by 2.5 to 3.4 points at every speed, but the source of the gain changes. At low speed it comes from D2D; at high speed it comes from the devices' own caches, which serve 5.9\% of requests under the aware rule against 2.4\% under proportional placement, because the aware rule then gives every participant the most popular items that the BS does not hold, as~\cite{wang2017mobility} recommends for very fast users. Placement tuned to walking speed matches the aware rule to within 0.3 points up to 10~m/s but loses 2.1 to 2.3 points at higher speeds, where it keeps diversifying device caches for contacts that no longer happen. A rough speed estimate is therefore enough at pedestrian speed, while at vehicular speed the useful knowledge is that D2D contributes~little.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_e3_place.pdf}
+\caption{Place axis (E3, RQ3). (a) D2D share, (b) hit ratio, and (c) mean latency versus speed $v$ under proportional placement, placement tuned to 0.5~m/s, and mobility-aware placement with the mean-speed rule~\eqref{eq:contact}, and under mobility-aware placement with the trajectory rule. The dotted line marks the cutoff $\pi r/(4t_f)\approx15.7$~m/s of the mean-speed rule. Other parameters as in Table~\ref{tab:defaults}; means over 30 seeds (20 for the trajectory rule) with 95\% confidence bands.}
+\label{fig:e3}
+\end{figure*}
+
+\subsection{Meaning: capacity versus fidelity (RQ4)}
+\label{subsec:res_meaning}
+\emph{The gain switches on at the class structure} (Fig.~\ref{fig:e4}). At $\tau=0.95$ the hit ratio barely moves, because a request is covered by only 1.03 items on average (Section~\ref{subsec:meaning}). Between $\tau=0.9$ and $\tau=0.85$ it jumps, from 0.599 to 0.721 for $C_{\mathrm b}=20$ and independent BSs, as the threshold falls below the within-class similarity of about 0.86 and each cached item starts to cover most of its class. Below $\tau=0.85$ the curves flatten: going down to $\tau=0.7$ adds about 8 points for every cache size, while the mean fidelity of hits falls from about 0.93 to 0.89.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_e4_meaning.pdf}
+\caption{Meaning axis (E4, RQ4). (a) Hit ratio versus the semantic threshold $\tau$ for independent BS caches of size $C_{\mathrm b}\in\{10,20,40\}$ and for coordinated BS caches of size $C_{\mathrm b}=20$. (b) Hit ratio versus the mean fidelity $\bar\phi$ of hits; each marker is one value of $\tau$, which decreases from left to right. (c) Mean latency versus $\tau$. Other parameters as in Table~\ref{tab:defaults}; in (a) and (c), means over 30 seeds with 95\% confidence bands.}
+\label{fig:e4}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Similarity versus meaning on labelled pairs. AUC: area under the ROC curve of similarity predicting same meaning; Spearman: rank correlation with STS-B ratings; reuse/precision: share of pairs reused at $\tau$ and share of those with the same meaning; last column: smallest $\tau$ with 90\% precision, and its recall.}
+\label{tab:encoders}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Data & Encoder & AUC & Spearman & $\tau=0.80$ & $\tau=0.85$ & $\tau=0.90$ & $\tau=0.95$ & 90\% precision: $\tau$ / recall \\
+\midrule
+STS-B test & Averaged word vectors & 0.70 & 0.39 & 0.91/0.26 & 0.83/0.28 & 0.66/0.31 & 0.34/0.39 & not reached \\
+STS-B test & all-MiniLM-L6-v2 & 0.88 & 0.82 & 0.28/0.63 & 0.19/0.73 & 0.11/0.84 & 0.04/0.91 & 0.933 / 0.22 \\
+STS-B test & all-mpnet-base-v2 & 0.88 & 0.83 & 0.28/0.62 & 0.19/0.73 & 0.12/0.82 & 0.05/0.94 & 0.939 / 0.22 \\
+Quora sample & Averaged word vectors & 0.68 & -- & 0.94/0.38 & 0.87/0.40 & 0.69/0.44 & 0.34/0.50 & not reached \\
+Quora sample & all-MiniLM-L6-v2 & 0.87 & -- & 0.39/0.69 & 0.31/0.73 & 0.20/0.78 & 0.08/0.86 & 0.965 / 0.13 \\
+Quora sample & all-mpnet-base-v2 & 0.90 & -- & 0.40/0.71 & 0.30/0.76 & 0.20/0.80 & 0.08/0.87 & 0.967 / 0.14 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table}[!t]
+\footnotesize
+\centering
+\caption{Reuse, precision, and recall of a fixed threshold on averaged word vectors, STS Benchmark test set.}
+\label{tab:sts}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\tau$ & Reused & Precision & Recall \\
+\midrule
+0.80 & 0.907 & 0.262 & 0.970 \\
+0.85 & 0.825 & 0.279 & 0.941 \\
+0.90 & 0.664 & 0.310 & 0.840 \\
+0.95 & 0.338 & 0.393 & 0.541 \\
+0.97 & 0.160 & 0.498 & 0.325 \\
+0.99 & 0.024 & 0.697 & 0.068 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Most of the added hits are correct reuse until the threshold crosses classes.} Using the class labels as ground truth, the hit ratio of 0.721 at $\tau=0.85$ splits into 0.242 exact hits, 0.477 hits served by an item of the same class, and 0.002 hits served by an item of another class, which we count as wrong reuse. Wrong reuse is 0.2\% of hits at $\tau=0.85$ and 0.4\% at $\tau=0.8$, then rises to 3.5\% at $\tau=0.75$ and 9.2\% at $\tau=0.7$. If every wrong hit triggers a refetch over the backhaul, the mean latency for $C_{\mathrm b}=20$ is 38.9~ms at $\tau=0.85$, 34.9~ms at 0.8, 35.6~ms at 0.75, and 38.5~ms at 0.7, so the penalty turns the monotone curve of Fig.~\ref{fig:e4}(c) into one with a minimum near $\tau=0.8$. The useful threshold therefore sits just below the within-class similarity, and lower thresholds buy coverage with wrong~reuse.
+
+\emph{Semantic matching substitutes for storage, net of the index.} At $\tau=0.85$, a 10-item BS cache reaches a hit ratio of 0.628, above the 0.567 of an exact 40-item cache, at a fidelity of 0.94. Mean latency for $C_{\mathrm b}=20$ falls from 57.5~ms with exact matching to 38.7~ms at $\tau=0.85$. The semantic index takes storage too. If it occupies 2 or 4 of the 20 slots at each BS, the hit ratio at $\tau=0.85$ is 0.705 or 0.683 instead of 0.721, still far above the exact cache, while at $\tau=0.9$ it is 0.586 or 0.574 instead of 0.599. The index cost is thus small next to the gain once $\tau$ is below the class similarity. The size of the substitution is not an independent finding: it follows from the mean coverage of 3.81 items per request at $\tau=0.85$ and the class size of five (Section~\ref{subsec:meaning}), and it would shrink with smaller classes or class-correlated popularity. These figures assume a symmetric coverage rule and synthetic classes; with one-way substitution, such as a high-resolution copy serving a low-resolution request but not the reverse, coverage and gain would be~smaller.
+
+\emph{With coordination, the hit ratio saturates.} Coordinated BSs hold $BC_{\mathrm b}=80$ distinct items, which equals the number of semantic classes $K$ at the defaults. They can therefore hold one item per class, and at $\tau\le0.8$ every request is covered somewhere at the edge and the hit ratio is 1.000. Latency, however, does not improve below $\tau=0.85$ (32.8~ms at $\tau=0.85$, 33.1~ms at $\tau=0.8$): the extra hits arrive over the slower inter-BS tier, whose share rises to 68\%, and D2D service collapses to 0.2\% because no uncovered demand is left for~devices.
+
+\emph{Similarity tracks meaning less well with real text.} The class model makes wrong reuse rare by construction. We therefore applied a fixed cosine-similarity threshold to two labelled sets of sentence pairs: the 1379 pairs of the STS Benchmark test set~\cite{cer2017sts}, where a pair rated 4 or higher out of 5 counts as the same meaning (24.5\% of pairs), and 2995 distinct pairs from the Quora duplicate-question data~\cite{wang2019glue} (35.7\% duplicates), taken from public copies of its first 1000 rows and of a 1999-pair sample of the GLUE QQP development set; these resemble the near-duplicate queries of a query cache. We compare three encoders: the mean of spaCy \texttt{en\_core\_web\_md} word vectors, and the sentence encoders all-MiniLM-L6-v2 and all-mpnet-base-v2 of the Sentence-BERT library~\cite{reimers2019sbert}, which reproduce their published STS-B Spearman correlations (0.82 and 0.83) and so confirm the weights. Table~\ref{tab:encoders} gives the results. With the two sentence encoders, 24\% to 27\% of reuses are wrong at $\tau=0.85$, and 90\% correct reuse needs $\tau\approx0.93$ to 0.97, where only 13\% to 22\% of same-meaning pairs are reused. Averaged word vectors are much worse: their Spearman correlation with the ratings is 0.39, and no threshold reaches 90\% precision (Table~\ref{tab:sts}). A raw threshold thus trades many correct answers for coverage even with good encoders, which is why calibrated or verified thresholds~\cite{schroeder2026vcache,baral2026calibration} and accuracy targets~\cite{guo2018foggycache} matter more than the UCM's classes~suggest.
+
+
+
+\subsection{Interactions across the axes (RQ5)}
+\label{subsec:res_inter}
+Fig.~\ref{fig:e5} reports the main effects of the five factors of E5 and the four largest two-way interactions on the hit ratio and the SP cost, at $\delta=0.2$ and $v=3$~m/s. All confidence intervals are below 0.003, so every effect discussed here is resolved. Effects are in points of hit ratio, and interactions follow the convention of Section~\ref{subsec:protocol}. With EWMA instead of last-epoch counts as the low level of the time factor (E5b, 20 seeds), the main effects are 6.4 (prediction), 6.6 (participation), 26.1 (coordination), 0.8 (placement), and 28.5 points (meaning), and the interactions coordination$\times$meaning $+8.2$, participation$\times$coordination $-3.2$, and prediction$\times$meaning $-2.9$, all within one point of E5.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_e5_factorial.pdf}
+\caption{Interactions across the axes (E5, RQ5), from the $2^5$ factorial design at $\delta=0.2$ and $v=3$~m/s. (a) Main effects and the four largest two-way interactions on the hit ratio, in points. (b) The same effects on the SP cost $J_{\SP}$; negative values lower the cost. Confidence intervals of all effects are below 0.003 and are not drawn. (c) Hit ratio of all 32 designs in increasing order, grouped by SP coordination and semantic matching. (d)--(f) Hit ratio at the four level pairs of three factor pairs, averaged over the other three factors; error bars are 95\% confidence intervals. Diverging lines indicate reinforcement and converging lines substitution; the printed gaps, in points, separate the lines at the two levels of the horizontal factor.}
+\label{fig:e5}
+\end{figure*}
+
+\emph{Main effects depend on the chosen levels.} With these levels, semantic matching raises the hit ratio by 28.4 points on average over the other factors, and SP coordination by 25.5 points. Full participation adds 6.6 points, perfect prediction 6.3, and mobility-aware placement 0.7. With the high level of meaning at $\tau=0.9$ instead of 0.85, coordination adds 21.8 points and meaning 13.6, and at $\tau=0.8$ meaning adds 31.8 and coordination 25.1, so these numbers do not rank the axes in general. What they do show is that meaning and coordination enlarge the set of requests the edge can serve, while the other three refine how existing storage is~used.
+
+\emph{Meaning and coordination reinforce each other, depending on storage per semantic class.} Their interaction is the largest, $+8.1$ points ($+4.5$ at $\tau=0.9$ and $+7.7$ at $\tau=0.8$). Across all 32 designs, the eight cells that combine the two features reach between 0.944 and 0.986, and no other cell exceeds 0.72. In Fig.~\ref{fig:e5}(d), semantic matching adds 20.2 points without coordination and 36.5 points with it, because coordinated BSs store different items and each covers its whole class. On the log-miss scale the interaction is $+1.09$, so the bound on the hit ratio does not explain it. Its size, however, follows from the ratio $r=BC_{\mathrm b}/K$ of distinct BS slots to semantic classes, which equals one at the defaults. In a $2\times2$ control at the base case (E5s) it is $+5.9$ points. Changing one parameter at a time, it is $+3.6$ with smaller classes ($K=160$), $+3.0$ with class-correlated popularity, $+5.7$ with smaller caches ($C_{\mathrm b}=10$), $+7.5$ with cell-specific popularity ($\lambda_{\mathrm{cell}}=0.5$), and negative when one lever alone nearly covers the catalog: $-3.1$ with larger classes ($K=40$, where semantic matching alone reaches 0.908) and $-2.9$ with larger caches ($C_{\mathrm b}=40$). These cases are points of the sweep over $r$ in Table~\ref{tab:ratio}: the interaction peaks near $r=1$ at about 6 points and turns negative for $r\ge2$. On the log-miss scale it is largest near $r=1.3$ to 1.5; when the coordinated semantic cell reaches a hit ratio of one, the log-miss scale is undefined and Table~\ref{tab:ratio} marks it. The reinforcement is therefore a property of edge storage per distinct meaning, not a general~law.
+
+\begin{table*}[!t]
+\centering
+\caption{Meaning$\times$coordination interaction versus $r=BC_{\mathrm b}/K$ (E6r, 20 seeds). $h_{cm}$: hit ratio with coordination $c$ and semantic matching $m$ ($\tau=0.85$); interaction as half contrast in points with 95\% confidence interval; log-miss interaction with flipped sign.}
+\label{tab:ratio}
+\footnotesize
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Varied & $K$ & $C_{\mathrm b}$ & $r$ & $h_{00}$ & $h_{01}$ & $h_{10}$ & $h_{11}$ & Interaction & Log-miss \\
+\midrule
+$C_{{\mathrm b}}$ & 80 & 5 & 0.25 & 0.428 & 0.570 & 0.504 & 0.719 & $+3.62\pm0.39$ & +0.14 \\
+$C_{{\mathrm b}}$ & 80 & 10 & 0.50 & 0.455 & 0.628 & 0.563 & 0.850 & $+5.67\pm0.27$ & +0.34 \\
+$C_{{\mathrm b}}$ & 80 & 15 & 0.75 & 0.479 & 0.679 & 0.614 & 0.937 & $+6.18\pm0.30$ & +0.67 \\
+$C_{{\mathrm b}}$ & 80 & 30 & 1.50 & 0.539 & 0.792 & 0.717 & 1.000 & $+1.48\pm0.18$ & undef. \\
+$C_{{\mathrm b}}$ & 80 & 40 & 2.00 & 0.565 & 0.849 & 0.774 & 1.000 & $-2.91\pm0.21$ & undef. \\
+$K$ & 320 & 20 & 0.25 & 0.501 & 0.525 & 0.652 & 0.689 & $+0.64\pm0.34$ & +0.03 \\
+$K$ & 200 & 20 & 0.40 & 0.504 & 0.559 & 0.652 & 0.748 & $+2.06\pm0.30$ & +0.10 \\
+$K$ & 160 & 20 & 0.50 & 0.504 & 0.596 & 0.650 & 0.813 & $+3.55\pm0.31$ & +0.21 \\
+$K$ & 100 & 20 & 0.80 & 0.503 & 0.670 & 0.651 & 0.939 & $+6.06\pm0.30$ & +0.67 \\
+$K$ & 80 & 20 & 1.00 & 0.505 & 0.720 & 0.652 & 0.986 & $+5.90\pm0.29$ & +1.32 \\
+$K$ & 60 & 20 & 1.33 & 0.502 & 0.793 & 0.653 & 0.999 & $+2.74\pm0.38$ & +2.44 \\
+$K$ & 40 & 20 & 2.00 & 0.499 & 0.908 & 0.654 & 1.000 & $-3.12\pm0.24$ & undef. \\
+$K$ & 20 & 20 & 4.00 & 0.505 & 0.998 & 0.654 & 1.000 & $-7.38\pm0.15$ & undef. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\emph{Two apparent substitutions are mostly saturation.} On the hit ratio, participation and coordination interact at $-3.1$ points and prediction and meaning at $-2.7$. On the log-miss scale, where participation$\times$meaning is $+0.24$ and prediction$\times$coordination $+0.11$, the first becomes $+0.12$ and the second $+0.06$, and $+0.01$ with EWMA as the low level of prediction: prediction cuts the misses by nearly the same factor with or without semantic matching, and participation cuts them slightly more with coordination. The substitution between participation and coordination is real for the SP cost, however, where the interaction is $+0.031$: coordination lowers the cost saving that each participant brings, as RQ2~found.
+
+\emph{Cost and hit ratio disagree on participation.} On the SP cost, the main effect of full participation is $+0.115$: at $\rho=1$ the payment outweighs the backhaul it saves. Meaning ($-0.239$) and coordination ($-0.109$) lower the cost the most. A design judged on hit ratio alone would therefore overpay users. Because the reward has an interior optimum (Section~\ref{subsec:res_people}), this two-level effect contrasts paying nobody with paying everybody and does not measure a tuned~reward.
+
+\begin{table*}[t]
+\centering
+\caption{Answers to the RQs: what the literature reports (Sections~\ref{sec:IV_time}--\ref{sec:synthesis}) and what UCM illustrations and public-data checks add for the stated model and parameters.}
+\label{tab:answers}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{58.0pt}>{\raggedright\arraybackslash}p{111.0pt}>{\raggedright\arraybackslash}p{200.0pt}>{\raggedright\arraybackslash}p{132.0pt}@{}}
+\toprule
+RQ & From the literature & Illustration (UCM and public data) & Design implication \\
+\midrule
+RQ1 (time) & Prediction helps under change if it knows more than recent counts; no-regret policies hold for any request sequence; aged-frequency admission closes much of that gap & Regret grows with drift relative to requests per item; aged LFU and TinyLFU-style caches beat once-per-epoch counting on the UCM and on a rating trace; a bounded estimator needs about $0.1F$ to $0.2F$ entries & Compare predictors with an adaptive reactive cache; invest in prediction only with information beyond recent counts; hold estimator state in a sketch \\
+RQ2 (people) & Coordination is enforceable; user sharing needs incentives and suffers free riding; no study prices sharing given coordination & Coordination adds 21.4 points without user sharing and 14.8 with full sharing; D2D adds 13.8 points without coordination and 7.1 with it; $\rho^\star$ never rises with coordination or speed in this model; free riders get about three quarters of the gain & Coordinate first, then set rewards; do not pay every user; decide whether non-participants may use D2D \\
+RQ3 (place) & Delay-tolerant models gain from mobility, one-contact models lose & D2D share falls steeply with speed; it vanishes above $\pi r/(4t_f)$ under the mean-speed rule and stays below 1\% above 15~m/s even under a genie-aided trajectory rule & State the delay tolerance before judging mobility; under one-contact delivery, expect little from D2D for vehicles \\
+RQ4 (meaning) & Reuse enlarges capacity; edge systems set accuracy targets; calibration is open & With synthetic classes, wrong reuse stays below 0.5\% of hits down to $\tau=0.8$; with two standard sentence encoders on real sentence pairs, 24\% to 27\% of reuses are wrong at $\tau=0.85$, and 90\% correctness needs $\tau\approx0.93$--0.97 & Calibrate or verify the threshold on real data; report wrong reuse and index storage next to the hit ratio \\
+RQ5 (interaction) & Time--people, people--place, meaning--resources well studied; meaning with people or place rests on few works & Meaning and coordination reinforce each other near $r=BC_{\mathrm b}/K=1$ ($+8.1$ points in E5, $+1.09$ on the log-miss scale) and substitute for $r\ge2$; the hit-ratio substitutions of prediction with meaning and of participation with coordination are mostly saturation, but the latter is real for cost & Combine semantic caching with coordination while demand is uncovered; judge interactions over operating points and on miss and cost scales \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Summary of the illustrations}
+Table~\ref{tab:answers} collects the answers, first from the literature and then from the illustrations. Three observations cut across them. First, in the evaluated settings the levers that enlarge what the edge can serve, semantic matching and SP coordination, matter more than those that refine how existing storage is used, and they reinforce each other while edge storage per semantic class leaves demand uncovered. Second, every lever has a regime in which it stops paying: once-per-epoch prediction against an adaptive reactive cache, rewards beyond $\rho^\star$, D2D at vehicular speed, and low thresholds once reuse crosses classes or similarity stops tracking meaning. Third, the hit ratio alone cannot rank designs, because it hides payments, wrong reuse, and saturation; costs, correctness, and the log-miss scale change several conclusions.
+

@@ -1,0 +1,731 @@
+\begin{thebibliography}{100}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{ericsson2025nov}
+{Ericsson}, Ericsson mobility report, Tech. rep., Ericsson (Nov. 2025).
+
+\bibitem{paschos2018role}
+G.~S. Paschos, G.~Iosifidis, M.~Tao, D.~Towsley, G.~Caire, The role of caching
+  in future communication systems and networks, IEEE J. Sel. Areas Commun.
+  36~(6) (2018) 1111--1125.
+
+\bibitem{bastug2014living}
+E.~Ba{\c{s}}tu{\u{g}}, M.~Bennis, M.~Debbah, Living on the edge: The role of
+  proactive caching in {5G} wireless networks, IEEE Commun. Mag. 52~(8) (2014)
+  82--89.
+
+\bibitem{leconte2016placing}
+M.~Leconte, G.~S. Paschos, L.~Gkatzikis, M.~Draief, S.~Vassilaras,
+  S.~Chouvardas, Placing dynamic content in caches with small population, in:
+  Proc. IEEE INFOCOM, 2016, pp. 1--9.
+
+\bibitem{zhong2018drl}
+C.~Zhong, M.~C. Gursoy, S.~Velipasalar, A deep reinforcement learning-based
+  framework for content caching, in: Proc. Annu. Conf. Inf. Sci. Syst. (CISS),
+  2018, pp. 1--6.
+
+\bibitem{maher2023dlce}
+S.~M. Maher, G.~A. Ebrahim, S.~Hosny, M.~M. Salah, A cache-enabled
+  device-to-device approach based on deep learning, IEEE Access 11 (2023)
+  76953--76963.
+
+\bibitem{shanmugam2013femtocaching}
+K.~Shanmugam, N.~Golrezaei, A.~G. Dimakis, A.~F. Molisch, G.~Caire,
+  {FemtoCaching}: Wireless content delivery through distributed caching
+  helpers, IEEE Trans. Inf. Theory 59~(12) (2013) 8402--8413.
+
+\bibitem{golrezaei2013femtocaching}
+N.~Golrezaei, A.~F. Molisch, A.~G. Dimakis, G.~Caire, Femtocaching and
+  device-to-device collaboration: A new architecture for wireless video
+  distribution, IEEE Commun. Mag. 51~(4) (2013) 142--149.
+
+\bibitem{maddahali2014fundamental}
+M.~A. Maddah-Ali, U.~Niesen, Fundamental limits of caching, IEEE Trans. Inf.
+  Theory 60~(5) (2014) 2856--2867.
+
+\bibitem{ji2016fundamental}
+M.~Ji, G.~Caire, A.~F. Molisch, Fundamental limits of caching in wireless {D2D}
+  networks, IEEE Trans. Inf. Theory 62~(2) (2016) 849--869.
+
+\bibitem{tadrous2013diversity}
+J.~Tadrous, A.~Eryilmaz, H.~El~Gamal, Proactive resource allocation: Harnessing
+  the diversity and multicast gains, IEEE Trans. Inf. Theory 59~(8) (2013)
+  4833--4854.
+
+\bibitem{wang2020dlcaching}
+Y.~Wang, V.~Friderikos, A survey of deep learning for data caching in edge
+  network, Informatics 7~(4) (2020) 43.
+
+\bibitem{nomikos2021rl}
+N.~Nomikos, S.~Zoupanos, T.~Charalambous, I.~Krikidis, A survey on
+  reinforcement learning-aided caching in heterogeneous mobile edge networks,
+  IEEE Access 10 (2022) 4380--4413.
+
+\bibitem{luong2017economic}
+N.~C. Luong, P.~Wang, D.~Niyato, Y.-C. Liang, Z.~Han, F.~Hou, Applications of
+  economic and pricing models for resource management in {5G} wireless
+  networks: A survey, IEEE Commun. Surveys Tuts. 21~(4) (2019) 3298--3339.
+
+\bibitem{tadrous2016pricing}
+J.~Tadrous, A.~Eryilmaz, H.~El~Gamal, Joint smart pricing and proactive content
+  caching for mobile services, IEEE/ACM Trans. Netw. 24~(4) (2016) 2357--2371.
+
+\bibitem{chen2016d2dstackelberg}
+Z.~Chen, Y.~Liu, B.~Zhou, M.~Tao, Caching incentive design in wireless {D2D}
+  networks: A {Stackelberg} game approach, in: Proc. IEEE ICC, 2016, pp. 1--6.
+
+\bibitem{shen2016stackelberg}
+F.~Shen, K.~Hamidouche, E.~Ba{\c{s}}tu{\u{g}}, M.~Debbah, A {Stackelberg} game
+  for incentive proactive caching mechanisms in wireless networks, in: Proc.
+  IEEE GLOBECOM, 2016, pp. 1--6.
+
+\bibitem{hamidouche2016contracts}
+K.~Hamidouche, W.~Saad, M.~Debbah, Breaking the economic barrier of caching in
+  cellular networks: Incentives and contracts, in: Proc. IEEE GLOBECOM, 2016,
+  pp. 1--6.
+
+\bibitem{dziyauddin2021vec}
+R.~A. Dziyauddin, D.~Niyato, N.~C. Luong, A.~A. A.~M. Atan, M.~A.~M. Izhar,
+  M.~H. Azmi, S.~M. Daud, Computation offloading and content caching and
+  delivery in vehicular edge network: A survey, Computer Networks 197 (2021)
+  108228.
+
+\bibitem{hosny2016impact}
+S.~Hosny, A.~Eryilmaz, H.~El~Gamal, Impact of user mobility on {D2D} caching
+  networks, in: Proc. IEEE GLOBECOM, 2016, pp. 1--6.
+
+\bibitem{hosny2016centralized}
+S.~Hosny, A.~Eryilmaz, A.~A. Abouzeid, H.~El~Gamal, Mobility-aware centralized
+  {D2D} caching networks, in: Proc. Allerton Conf. Commun., Control, Comput.,
+  2016, pp. 725--732.
+
+\bibitem{alnagar2019city}
+Y.~AlNagar, S.~Hosny, A.~A. El-Sherif, Proactive caching for vehicular ad hoc
+  networks using the city model, in: Proc. IEEE WCNC Workshops, 2019, pp. 1--7.
+
+\bibitem{alnagar2022ojvt}
+Y.~AlNagar, R.~H. Gohary, S.~Hosny, A.~A. El-Sherif, Mobility-aware edge
+  caching for minimizing latency in vehicular networks, IEEE Open J. Veh.
+  Technol. 3 (2022) 68--84.
+
+\bibitem{gunduz2023beyond}
+D.~G{\"u}nd{\"u}z, Z.~Qin, I.~E. Aguerri, H.~S. Dhillon, Z.~Yang, A.~Yener,
+  K.~K. Wong, C.-B. Chae, Beyond transmitting bits: Context, semantics, and
+  task-oriented communications, IEEE J. Sel. Areas Commun. 41~(1) (2023) 5--41.
+
+\bibitem{strinati2021beyond}
+E.~Calvanese~Strinati, S.~Barbarossa, {6G} networks: Beyond {Shannon} towards
+  semantic and goal-oriented communications, Comput. Netw. 190 (2021) 107930.
+
+\bibitem{yu2023semcache}
+W.~Yu, J.~Zhao, Semantic communications, semantic edge computing, and semantic
+  caching, arXiv preprint arXiv:2304.08096 (2023).
+
+\bibitem{capogrosso2024tinyml}
+L.~Capogrosso, F.~Cunico, D.~S. Cheng, F.~Fummi, M.~Cristani, A machine
+  learning-oriented survey on tiny machine learning, IEEE Access 12 (2024)
+  23406--23426.
+
+\bibitem{abushahla2025qnn}
+H.~A. Abushahla, D.~Varam, A.~J.~N. Panopio, M.~I. AlHajri, Neural network
+  quantization for microcontrollers: A comprehensive survey of methods,
+  platforms, and applications, arXiv preprint arXiv:2508.15008 (2025).
+
+\bibitem{li2018cellularsurvey}
+L.~Li, G.~Zhao, R.~S. Blum, A survey of caching techniques in cellular
+  networks: Research issues and challenges in content placement and delivery
+  strategies, IEEE Commun. Surveys Tuts. 20~(3) (2018) 1710--1732.
+
+\bibitem{li2024edgesurvey}
+H.~Li, M.~Sun, F.~Xia, X.~Xu, M.~Bilal, A survey of edge caching: Key issues
+  and challenges, Tsinghua Sci. Technol. 29~(3) (2024) 818--842.
+
+\bibitem{khan2024mec}
+Y.~Khan, S.~Mustafa, R.~W. Ahmad, T.~Maqsood, F.~Rehman, J.~Ali, J.~J. P.~C.
+  Rodrigues, Content caching in mobile edge computing: A survey, Cluster
+  Comput. 27~(7) (2024) 8817--8864.
+
+\bibitem{wang2018ncc}
+C.~Wang, Y.~He, F.~R. Yu, Q.~Chen, L.~Tang, Integration of networking, caching,
+  and computing in wireless systems: A survey, some research issues, and
+  challenges, IEEE Commun. Surveys Tuts. 20~(1) (2018) 7--38.
+
+\bibitem{parvez2018latency}
+I.~Parvez, A.~Rahmati, I.~Guvenc, A.~I. Sarwat, H.~Dai, A survey on low latency
+  towards {5G}: {RAN}, core network and caching solutions, IEEE Commun. Surveys
+  Tuts. 20~(4) (2018) 3098--3130.
+
+\bibitem{jedari2021video}
+B.~Jedari, G.~Premsankar, G.~Illahi, M.~Di~Francesco, A.~Mehrabi,
+  A.~Yl{\"a}-J{\"a}{\"a}ski, Video caching, analytics, and delivery at the
+  wireless edge: A survey and future directions, IEEE Commun. Surveys Tuts.
+  23~(1) (2021) 431--471.
+
+\bibitem{yang2023semcom}
+W.~Yang, H.~Du, Z.~Q. Liew, W.~Y.~B. Lim, Z.~Xiong, D.~Niyato, X.~Chi, X.~Shen,
+  C.~Miao, Semantic communications for future {Internet}: Fundamentals,
+  applications, and challenges, IEEE Commun. Surveys Tuts. 25~(1) (2023)
+  213--250.
+
+\bibitem{chaccour2025lessdata}
+C.~Chaccour, W.~Saad, M.~Debbah, Z.~Han, H.~V. Poor, Less data, more knowledge:
+  Building next-generation semantic communication networks, IEEE Commun.
+  Surveys Tuts. 27~(1) (2025) 37--76.
+
+\bibitem{qu2025mei4llm}
+G.~Qu, Q.~Chen, W.~Wei, Z.~Lin, X.~Chen, K.~Huang, Mobile edge intelligence for
+  large language models: A contemporary survey, IEEE Commun. Surveys Tuts.
+  27~(6) (2025) 3820--3860.
+
+\bibitem{zhang2025semedge}
+M.~Zhang, M.~Abdi, V.~R. Dasari, F.~Restuccia, Semantic edge computing and
+  semantic communications in {6G} networks: A unifying survey and research
+  challenges, Comput. Netw. 270 (2025) 111531.
+
+\bibitem{yao2019mec}
+J.~Yao, T.~Han, N.~Ansari, On mobile edge caching, IEEE Commun. Surveys Tuts.
+  21~(3) (2019) 2525--2553.
+
+\bibitem{chierichetti2009similarity}
+F.~Chierichetti, R.~Kumar, S.~Vassilvitskii, Similarity caching, in: Proc. ACM
+  SIGMOD-SIGACT-SIGART Symp. Principles Database Syst. (PODS), 2009, pp.
+  127--136.
+
+\bibitem{bepari2023noma}
+D.~Bepari, S.~Mondal, A.~Chandra, R.~Shukla, Y.~Liu, M.~Guizani,
+  A.~Nallanathan, A survey on applications of cache-aided {NOMA}, IEEE Commun.
+  Surveys Tuts. 25~(3) (2023) 1571--1603.
+
+\bibitem{dooms2013movietweetings}
+S.~Dooms, T.~De~Pessemier, L.~Martens, {MovieTweetings}: A movie rating dataset
+  collected from {Twitter}, in: Proc. Workshop Crowdsourcing Human Comput.
+  Recommender Syst. (CrowdRec) at ACM RecSys, 2013.
+
+\bibitem{cer2017sts}
+D.~Cer, M.~Diab, E.~Agirre, I.~Lopez-Gazpio, L.~Specia, {SemEval}-2017 task 1:
+  Semantic textual similarity multilingual and crosslingual focused evaluation,
+  in: Proc. 11th Int. Workshop Semantic Eval. (SemEval), 2017, pp. 1--14.
+
+\bibitem{wang2019glue}
+A.~Wang, A.~Singh, J.~Michael, F.~Hill, O.~Levy, S.~R. Bowman, {GLUE}: A
+  multi-task benchmark and analysis platform for natural language
+  understanding, in: Proc. Int. Conf. Learn. Represent. (ICLR), 2019.
+
+\bibitem{reimers2019sbert}
+N.~Reimers, I.~Gurevych, {Sentence-BERT}: Sentence embeddings using {Siamese}
+  {BERT}-networks, in: Proc. Conf. Empirical Methods Natural Lang. Process. and
+  Int. Joint Conf. Natural Lang. Process. (EMNLP-IJCNLP), 2019, pp. 3982--3992.
+\newblock \href {https://doi.org/10.18653/v1/D19-1410}
+  {\path{doi:10.18653/v1/D19-1410}}.
+
+\bibitem{che2002hierarchical}
+H.~Che, Y.~Tung, Z.~Wang, Hierarchical web caching systems: Modeling, design
+  and experimental results, IEEE J. Sel. Areas Commun. 20~(7) (2002)
+  1305--1314.
+
+\bibitem{megiddo2003arc}
+N.~Megiddo, D.~S. Modha, {ARC}: A self-tuning, low overhead replacement cache,
+  in: Proc. USENIX Conf. File Storage Technol. (FAST), 2003, pp. 115--130.
+
+\bibitem{einziger2017tinylfu}
+G.~Einziger, R.~Friedman, B.~Manes, {TinyLFU}: A highly efficient cache
+  admission policy, ACM Trans. Storage 13~(4) (2017) 35:1--35:31.
+
+\bibitem{blasco2014learning}
+P.~Blasco, D.~G{\"u}nd{\"u}z, Learning-based optimization of cache content in a
+  small cell base station, in: Proc. IEEE ICC, 2014, pp. 1897--1903.
+
+\bibitem{chen2017echo}
+M.~Chen, W.~Saad, C.~Yin, M.~Debbah, Echo state networks for proactive caching
+  in cloud-based radio access networks with mobile users, IEEE Trans. Wireless
+  Commun. 16~(6) (2017) 3520--3535.
+
+\bibitem{yates2017ageoptimal}
+R.~D. Yates, P.~Ciblat, A.~Yener, M.~Wigger, Age-optimal constrained cache
+  updating, in: Proc. IEEE Int. Symp. Inf. Theory (ISIT), 2017, pp. 141--145.
+
+\bibitem{poularakis2016multicast}
+K.~Poularakis, G.~Iosifidis, V.~Sourlas, L.~Tassiulas, Exploiting caching and
+  multicast for {5G} wireless networks, IEEE Trans. Wireless Commun. 15~(4)
+  (2016) 2995--3007.
+
+\bibitem{li2021evolutionary}
+M.~Li, C.~Jiang, L.~Gao, T.~Wang, Y.~Jiang, Incentivizing mobile edge caching
+  and sharing: An evolutionary game approach, in: Proc. IEEE GLOBECOM, 2021,
+  pp. 1--6.
+
+\bibitem{hosny2015marketplace}
+S.~Hosny, F.~Alotaibi, H.~El~Gamal, A.~Eryilmaz, Towards a mobile content
+  marketplace, in: Proc. IEEE Int. Workshop Signal Process. Adv. Wireless
+  Commun. (SPAWC), 2015, pp. 675--679.
+
+\bibitem{wang2017mobility}
+R.~Wang, J.~Zhang, S.~H. Song, K.~B. Letaief, Mobility-aware caching in {D2D}
+  networks, IEEE Trans. Wireless Commun. 16~(8) (2017) 5001--5015.
+
+\bibitem{wang2018exploiting}
+R.~Wang, J.~Zhang, S.~H. Song, K.~B. Letaief, Exploiting mobility in
+  cache-assisted {D2D} networks: Performance analysis and optimization, IEEE
+  Trans. Wireless Commun. 17~(8) (2018) 5592--5605.
+
+\bibitem{qiao2020drl}
+G.~Qiao, S.~Leng, S.~Maharjan, Y.~Zhang, N.~Ansari, Deep reinforcement learning
+  for cooperative content caching in vehicular edge computing and networks,
+  IEEE Internet Things J. 7~(1) (2020) 247--257.
+
+\bibitem{garetto2020similarity}
+M.~Garetto, E.~Leonardi, G.~Neglia, Similarity caching: Theory and algorithms,
+  in: Proc. IEEE INFOCOM, 2020, pp. 526--535.
+
+\bibitem{sermpezis2018soft}
+P.~Sermpezis, T.~Giannakas, T.~Spyropoulos, L.~Vigneri, Soft cache hits:
+  Improving performance through recommendation and delivery of related content,
+  IEEE J. Sel. Areas Commun. 36~(6) (2018) 1300--1313.
+
+\bibitem{gill2024meancache}
+W.~Gill, M.~Elidrisi, P.~Kalapatapu, A.~Ahmed, A.~Anwar, M.~A. Gulzar,
+  {MeanCache}: User-centric semantic caching for {LLM} web services, in: Proc.
+  IEEE Int. Parallel Distrib. Process. Symp. (IPDPS), 2025, pp. 1298--1310.
+
+\bibitem{schroeder2026vcache}
+L.~G. Schroeder, A.~Desai, A.~Cuadron, K.~Chu, S.~Liu, M.~Zhao, S.~Krusche,
+  A.~Kemper, M.~Zaharia, J.~E. Gonzalez, {vCache}: Verified semantic prompt
+  caching, in: Proc. Int. Conf. Learn. Represent. (ICLR), 2026.
+
+\bibitem{metwally2005spacesaving}
+A.~Metwally, D.~Agrawal, A.~El~Abbadi, Efficient computation of frequent and
+  top-$k$ elements in data streams, in: Proc. Int. Conf. Database Theory
+  (ICDT), Vol. 3363 of LNCS, 2005, pp. 398--412.
+
+\bibitem{cormode2005countmin}
+G.~Cormode, S.~Muthukrishnan, An improved data stream summary: The count-min
+  sketch and its applications, J. Algorithms 55~(1) (2005) 58--75.
+
+\bibitem{jacob2018quantization}
+B.~Jacob, S.~Kligys, B.~Chen, M.~Zhu, M.~Tang, A.~Howard, H.~Adam,
+  D.~Kalenichenko, Quantization and training of neural networks for efficient
+  integer-arithmetic-only inference, in: Proc. IEEE/CVF Conf. Comput. Vis.
+  Pattern Recognit. (CVPR), 2018, pp. 2704--2713.
+
+\bibitem{lin2020mcunet}
+J.~Lin, W.-M. Chen, Y.~Lin, J.~Cohn, C.~Gan, S.~Han, {MCUNet}: Tiny deep
+  learning on {IoT} devices, in: Proc. Adv. Neural Inf. Process. Syst.
+  (NeurIPS), Vol.~33, 2020.
+
+\bibitem{muller2017context}
+S.~M{\"u}ller, O.~Atan, M.~van~der Schaar, A.~Klein, Context-aware proactive
+  content caching with service differentiation in wireless networks, IEEE
+  Trans. Wireless Commun. 16~(2) (2017) 1024--1036.
+
+\bibitem{sadeghi2018optimal}
+A.~Sadeghi, F.~Sheikholeslami, G.~B. Giannakis, Optimal and scalable caching
+  for {5G} using reinforcement learning of space-time popularities, IEEE J.
+  Sel. Topics Signal Process. 12~(1) (2018) 180--190.
+
+\bibitem{tadrous2015proactive}
+J.~Tadrous, A.~Eryilmaz, H.~El~Gamal, Proactive content download and user
+  demand shaping for data networks, IEEE/ACM Trans. Netw. 23~(6) (2015)
+  1917--1930.
+
+\bibitem{hamidouche2014matching}
+K.~Hamidouche, W.~Saad, M.~Debbah, Many-to-many matching games for proactive
+  social-caching in wireless small cell networks, in: Proc. Int. Symp. Model.
+  Optim. Mobile, Ad Hoc, Wireless Netw. (WiOpt), 2014, pp. 569--574.
+
+\bibitem{alotaibi2015game}
+F.~Alotaibi, S.~Hosny, H.~El~Gamal, A.~Eryilmaz, A game theoretic approach to
+  content trading in proactive wireless networks, in: Proc. IEEE Int. Symp.
+  Inf. Theory (ISIT), 2015, pp. 2216--2220.
+
+\bibitem{xie2021deepsc}
+H.~Xie, Z.~Qin, G.~Y. Li, B.-H. Juang, Deep learning enabled semantic
+  communication systems, IEEE Trans. Signal Process. 69 (2021) 2663--2675.
+
+\bibitem{zheng2024knowledge}
+X.-Y. Zheng, M.-C. Lee, K.-C. Hsu, Y.-W.~P. Hong, Knowledge caching for
+  federated learning in wireless cellular networks, IEEE Trans. Wireless
+  Commun. 23~(8) (2024) 9235--9250.
+
+\bibitem{bang2023gptcache}
+F.~Bang, {GPTCache}: An open-source semantic cache for {LLM} applications
+  enabling faster answers and cost savings, in: Proc. 3rd Workshop NLP Open
+  Source Softw. (NLP-OSS), 2023, pp. 212--218.
+
+\bibitem{li2024scalm}
+J.~Li, C.~Xu, F.~Wang, I.~M. von Riedemann, C.~Zhang, J.~Liu, {SCALM}: Towards
+  semantic caching for automated chat services with large language models, in:
+  Proc. IEEE/ACM 32nd Int. Symp. Quality of Service (IWQoS), 2024, pp. 1--10.
+
+\bibitem{yu2018federated}
+Z.~Yu, J.~Hu, G.~Min, H.~Lu, Z.~Zhao, H.~Wang, N.~Georgalas, Federated learning
+  based proactive content caching in edge computing, in: Proc. IEEE GLOBECOM,
+  2018, pp. 1--6.
+
+\bibitem{paschos2019noregret}
+G.~S. Paschos, A.~Destounis, L.~Vigneri, G.~Iosifidis, Learning to cache with
+  no regrets, in: Proc. IEEE INFOCOM, 2019, pp. 235--243.
+
+\bibitem{paria2021leadcache}
+D.~Paria, A.~Sinha, {LeadCache}: Regret-optimal caching in networks, in: Proc.
+  Adv. Neural Inf. Process. Syst. (NeurIPS), Vol.~34, 2021.
+
+\bibitem{song2022auction}
+Y.~Song, L.~Jiao, R.~Yang, T.~Wo, J.~Xu, Incentivizing online edge caching via
+  auction-based subsidization, in: Proc. IEEE Int. Conf. Sens., Commun., Netw.
+  (SECON), 2022, pp. 253--261.
+
+\bibitem{wang2023blockchain}
+Q.~Wang, S.~Chen, M.~Wu, Incentive-aware blockchain-assisted intelligent edge
+  caching and computation offloading for {IoT}, Engineering 31 (2023) 127--138.
+
+\bibitem{araf2023uav}
+S.~Araf, A.~S. Saha, S.~H. Kazi, N.~H. Tran, M.~G.~R. Alam, {UAV} assisted
+  cooperative caching on network edge using multi-agent actor-critic
+  reinforcement learning, IEEE Trans. Veh. Technol. 72~(2) (2023) 2322--2337.
+
+\bibitem{hao2023leomec}
+Y.~Hao, Z.~Song, Z.~Zheng, Q.~Zhang, Z.~Miao, Joint communication, computing,
+  and caching resource allocation in {LEO} satellite {MEC} networks, IEEE
+  Access 11 (2023) 6708--6716.
+
+\bibitem{drolia2017cachier}
+U.~Drolia, K.~Guo, J.~Tan, R.~Gandhi, P.~Narasimhan, Cachier: Edge-caching for
+  recognition applications, in: Proc. IEEE Int. Conf. Distrib. Comput. Syst.
+  (ICDCS), 2017, pp. 276--286.
+
+\bibitem{guo2018foggycache}
+P.~Guo, B.~Hu, R.~Li, W.~Hu, {FoggyCache}: Cross-device approximate computation
+  reuse, in: Proc. ACM MobiCom, 2018, pp. 19--34.
+
+\bibitem{dan1990approximate}
+A.~Dan, D.~Towsley, An approximate analysis of the {LRU} and {FIFO} buffer
+  replacement schemes, in: Proc. ACM SIGMETRICS, 1990, pp. 143--152.
+
+\bibitem{fricker2012versatile}
+C.~Fricker, P.~Robert, J.~Roberts, A versatile and accurate approximation for
+  {LRU} cache performance, in: Proc. 24th Int. Teletraffic Congr. (ITC), 2012,
+  pp. 1--8.
+
+\bibitem{martina2014unified}
+V.~Martina, M.~Garetto, E.~Leonardi, A unified approach to the performance
+  analysis of caching systems, in: Proc. IEEE INFOCOM, 2014, pp. 2040--2048.
+
+\bibitem{traverso2013temporal}
+S.~Traverso, M.~Ahmed, M.~Garetto, P.~Giaccone, E.~Leonardi, S.~Niccolini,
+  Temporal locality in today's content caching: Why it matters and how to model
+  it, ACM SIGCOMM Comput. Commun. Rev. 43~(5) (2013) 5--12.
+
+\bibitem{fofack2014ttl}
+N.~C. Fofack, P.~Nain, G.~Neglia, D.~Towsley, Performance evaluation of
+  hierarchical {TTL}-based cache networks, Comput. Netw. 65 (2014) 212--231.
+
+\bibitem{dehghan2019utility}
+M.~Dehghan, L.~Massouli{\'e}, D.~Towsley, D.~S. Menasch{\'e}, Y.~C. Tay, A
+  utility optimization approach to network cache design, IEEE/ACM Trans. Netw.
+  27~(3) (2019) 1013--1027.
+
+\bibitem{oneil1993lruk}
+E.~J. O'Neil, P.~E. O'Neil, G.~Weikum, The {LRU-K} page replacement algorithm
+  for database disk buffering, in: Proc. ACM SIGMOD Int. Conf. Manage. Data,
+  1993, pp. 297--306.
+
+\bibitem{song2020lrb}
+Z.~Song, D.~S. Berger, K.~Li, W.~Lloyd, Learning relaxed {Belady} for content
+  distribution network caching, in: Proc. USENIX Symp. Netw. Syst. Design
+  Implement. (NSDI), 2020, pp. 529--544.
+
+\bibitem{tadrous2016optimal}
+J.~Tadrous, A.~Eryilmaz, On optimal proactive caching for mobile networks with
+  demand uncertainties, IEEE/ACM Trans. Netw. 24~(5) (2016) 2715--2727.
+
+\bibitem{tadrous2018improving}
+J.~Tadrous, A.~Eryilmaz, On optimal proactive caching with improving
+  predictions over time, in: Proc. Allerton Conf. Commun., Control, Comput.,
+  2018, pp. 1--8.
+
+\bibitem{chatzieleftheriou2019joint}
+L.~E. Chatzieleftheriou, M.~Karaliopoulos, I.~Koutsopoulos, Jointly optimizing
+  content caching and recommendations in small cell networks, IEEE Trans.
+  Mobile Comput. 18~(1) (2019) 125--138.
+
+\bibitem{bhattacharjee2020regret}
+R.~Bhattacharjee, S.~Banerjee, A.~Sinha, Fundamental limits on the regret of
+  online network-caching, Proc. ACM Meas. Anal. Comput. Syst. 4~(2) (2020)
+  25:1--25:31.
+
+\bibitem{mhaisen2023optimistic}
+N.~Mhaisen, A.~Sinha, G.~Paschos, G.~Iosifidis, Optimistic no-regret algorithms
+  for discrete caching, SIGMETRICS Perform. Eval. Rev. 51~(1) (2023) 69--70.
+
+\bibitem{zheng2022urfl}
+C.~Zheng, S.~Liu, Y.~Huang, W.~Zhang, L.~Yang, Unsupervised recurrent federated
+  learning for edge popularity prediction in privacy-preserving mobile-edge
+  computing networks, IEEE Internet Things J. 9~(23) (2022) 24328--24345.
+
+\bibitem{yu2021mpcf}
+Z.~Yu, J.~Hu, G.~Min, Z.~Zhao, W.~Miao, M.~S. Hossain, Mobility-aware proactive
+  edge caching for connected vehicles using federated learning, IEEE Trans.
+  Intell. Transp. Syst. 22~(8) (2021) 5341--5351.
+
+\bibitem{wu2024cefmr}
+Q.~Wu, W.~Wang, P.~Fan, Q.~Fan, H.~Zhu, K.~B. Letaief, Cooperative edge caching
+  based on elastic federated and multi-agent deep reinforcement learning in
+  next-generation networks, IEEE Trans. Netw. Service Manag. 21~(4) (2024)
+  4179--4196.
+
+\bibitem{bastopcu2021freshness}
+M.~Bastopcu, S.~Ulukus, Information freshness in cache updating systems, IEEE
+  Trans. Wireless Commun. 20~(3) (2021) 1861--1874.
+\newblock \href {https://doi.org/10.1109/TWC.2020.3037144}
+  {\path{doi:10.1109/TWC.2020.3037144}}.
+
+\bibitem{kam2017freshness}
+C.~Kam, S.~Kompella, G.~D. Nguyen, J.~E. Wieselthier, A.~Ephremides,
+  Information freshness and popularity in mobile caching, in: Proc. IEEE Int.
+  Symp. Inf. Theory (ISIT), 2017, pp. 136--140.
+
+\bibitem{zhang2021aoi}
+S.~Zhang, L.~Wang, H.~Luo, X.~Ma, S.~Zhou, {AoI}-delay tradeoff in mobile edge
+  caching with freshness-aware content refreshing, IEEE Trans. Wireless Commun.
+  20~(8) (2021) 5329--5342.
+
+\bibitem{abolhassani2022fresh}
+B.~Abolhassani, J.~Tadrous, A.~Eryilmaz, E.~Yeh, Fresh caching of dynamic
+  content over the wireless edge, IEEE/ACM Trans. Netw. 30~(5) (2022)
+  2315--2327.
+
+\bibitem{yates2021aoi}
+R.~D. Yates, Y.~Sun, D.~R. Brown, S.~K. Kaul, E.~Modiano, S.~Ulukus, Age of
+  information: An introduction and survey, IEEE J. Sel. Areas Commun. 39~(5)
+  (2021) 1183--1210.
+
+\bibitem{yang2026llmcoop}
+N.~Yang, W.~Wang, L.~Ouyang, H.~Zhang, Cooperative edge caching with large
+  language model in wireless networks, IEEE Trans. Mobile Comput. 25~(10)
+  (2026) 16651--16663.
+
+\bibitem{abolhassani2022single}
+B.~Abolhassani, J.~Tadrous, A.~Eryilmaz, Single vs distributed edge caching for
+  dynamic content, IEEE/ACM Trans. Netw. 30~(2) (2022) 669--682.
+
+\bibitem{gabr2018content}
+B.~Gabr, S.~Hosny, M.~Nafie, Content delivery in mobility-aware {D2D} caching
+  networks, in: Proc. IEEE GLOBECOM Workshops, 2018, pp. 1--7.
+
+\bibitem{gabr2019social}
+B.~Gabr, B.~Soret, P.~Popovski, S.~Hosny, M.~Nafie, Social-aware content
+  delivery in low latency {D2D} caching networks, in: Proc. IEEE GLOBECOM
+  Workshops, 2019, pp. 1--6.
+
+\bibitem{zhou2021idqnm}
+H.~Zhou, T.~Wu, H.~Zhang, J.~Wu, Incentive-driven deep reinforcement learning
+  for content caching and {D2D} offloading, IEEE J. Sel. Areas Commun. 39~(8)
+  (2021) 2445--2460.
+
+\bibitem{nain2005random}
+P.~Nain, D.~Towsley, B.~Liu, Z.~Liu, Properties of random direction models, in:
+  Proc. IEEE INFOCOM, Vol.~3, 2005, pp. 1897--1907.
+
+\bibitem{blaszczyszyn2015geographic}
+B.~B{\l}aszczyszyn, A.~Giovanidis, Optimal geographic caching in cellular
+  networks, in: Proc. IEEE ICC, 2015, pp. 3358--3363.
+
+\bibitem{chen2017probabilistic}
+Z.~Chen, N.~Pappas, M.~Kountouris, Probabilistic caching in wireless {D2D}
+  networks: Cache hit optimal versus throughput optimal, IEEE Commun. Lett.
+  21~(3) (2017) 584--587.
+
+\bibitem{tan2018vehicle}
+L.~T. Tan, R.~Q. Hu, Mobility-aware edge caching and computing in vehicle
+  networks: A deep reinforcement learning, IEEE Trans. Veh. Technol. 67~(11)
+  (2018) 10190--10203.
+
+\bibitem{ozfatura2020mobility}
+E.~Ozfatura, D.~G{\"u}nd{\"u}z, Mobility-aware coded storage and delivery, IEEE
+  Trans. Commun. 68~(6) (2020) 3275--3285.
+
+\bibitem{li2024caching_sky}
+X.~Li, J.~Liu, X.~Chen, J.~Wang, M.~Pan, Caching on the sky: A multiagent
+  federated reinforcement learning approach for {UAV}-assisted edge caching,
+  IEEE Internet Things J. 11~(17) (2024) 28213--28226.
+
+\bibitem{wang2024uaviov}
+W.~Wang, X.~Xu, M.~Bilal, M.~Khan, Y.~Xing, {UAV}-assisted content caching for
+  human-centric consumer applications in {IoV}, IEEE Trans. Consum. Electron.
+  70~(1) (2024) 927--938.
+
+\bibitem{zhou2023iovmarl}
+H.~Zhou, K.~Jiang, S.~He, G.~Min, J.~Wu, Distributed deep multi-agent
+  reinforcement learning for cooperative edge caching in
+  {Internet-of-Vehicles}, IEEE Trans. Wireless Commun. 22~(12) (2023)
+  9595--9609.
+
+\bibitem{zhu2022satellite}
+X.~Zhu, C.~Jiang, L.~Kuang, Z.~Zhao, Cooperative multilayer edge caching in
+  integrated satellite-terrestrial networks, IEEE Trans. Wireless Commun.
+  21~(5) (2022) 2924--2937.
+
+\bibitem{sabnis2023grades}
+A.~Sabnis, T.~Si~Salem, G.~Neglia, M.~Garetto, E.~Leonardi, R.~K. Sitaraman,
+  {GRADES}: Gradient descent for similarity caching, IEEE/ACM Trans. Netw.
+  31~(1) (2023) 30--41.
+
+\bibitem{dar1996semantic}
+S.~Dar, M.~J. Franklin, B.~T. J{\'o}nsson, D.~Srivastava, M.~Tan, Semantic data
+  caching and replacement, in: Proc. 22nd Int. Conf. Very Large Data Bases
+  (VLDB), 1996, pp. 330--341.
+
+\bibitem{falchi2008metric}
+F.~Falchi, C.~Lucchese, S.~Orlando, R.~Perego, F.~Rabitti, A metric cache for
+  similarity search, in: Proc. ACM Workshop Large-Scale Distrib. Syst. Inf.
+  Retrieval (LSDS-IR), 2008, pp. 43--50.
+
+\bibitem{garetto2021network}
+M.~Garetto, E.~Leonardi, G.~Neglia, Content placement in networks of similarity
+  caches, Comput. Netw. 201 (2021) 108570.
+
+\bibitem{sisalem2021acai}
+T.~Si~Salem, G.~Neglia, D.~Carra, {A{\c{C}}AI}: Ascent similarity caching with
+  approximate indexes, in: Proc. 33rd Int. Teletraffic Congr. (ITC), 2021.
+
+\bibitem{nemhauser1978analysis}
+G.~L. Nemhauser, L.~A. Wolsey, M.~L. Fisher, An analysis of approximations for
+  maximizing submodular set functions---{I}, Math. Program. 14~(1) (1978)
+  265--294.
+
+\bibitem{drolia2017precog}
+U.~Drolia, K.~Guo, P.~Narasimhan, Precog: Prefetching for image recognition
+  applications at the edge, in: Proc. ACM/IEEE Symp. Edge Comput. (SEC), 2017,
+  pp. 17:1--17:13.
+
+\bibitem{guo2018potluck}
+P.~Guo, W.~Hu, Potluck: Cross-application approximate deduplication for
+  computation-intensive mobile applications, in: Proc. ACM ASPLOS, 2018, pp.
+  271--284.
+
+\bibitem{wei2021sapoc}
+X.~Wei, J.~Liu, Y.~Wang, C.~Tang, Y.~Hu, Wireless edge caching based on content
+  similarity in dynamic environments, J. Syst. Archit. 115 (2021) 102000.
+
+\bibitem{xu2023kesc}
+X.~Xu, H.~Xiong, Y.~Wang, Y.~Che, S.~Han, B.~Wang, P.~Zhang, Knowledge-enhanced
+  semantic communication system with {OFDM} transmissions, Sci. China Inf. Sci.
+  66 (2023) 172302.
+
+\bibitem{xia2024xurllc}
+L.~Xia, Y.~Sun, D.~Niyato, D.~Feng, L.~Feng, M.~A. Imran, {xURLLC}-aware
+  service provisioning in vehicular networks: A semantic communication
+  perspective, IEEE Trans. Wireless Commun. 23~(5) (2024) 4475--4488.
+
+\bibitem{regmi2024gptsemcache}
+S.~Regmi, C.~P. Pun, {GPT} semantic cache: Reducing {LLM} costs and latency via
+  semantic embedding caching, arXiv preprint arXiv:2411.05276 (2024).
+
+\bibitem{biton2026semantic}
+D.~D. Biton, R.~Friedman, Semantic caching: From exact hits to close enough,
+  in: Proc. 35th ACM Int. Conf. Inf. Knowl. Manage. (CIKM), 2026, pp. 340--350.
+
+\bibitem{baral2026calibration}
+A.~Baral, R.~Ralev, I.~S. Zhechev, S.~Rajamohan, J.~Agarwal, Closing the
+  operational gap in semantic caching, in: Proc. Conf. Empirical Methods
+  Natural Lang. Process.: Industry Track (EMNLP), 2026, pp. 988--1011.
+
+\bibitem{liu2026semcache}
+X.~Liu, B.~Atalar, X.~Dai, J.~Zuo, S.~Wang, J.~C.~S. Lui, W.~Chen, C.~Joe-Wong,
+  Semantic caching for low-cost {LLM} serving: From offline learning to online
+  adaptation, in: Proc. IEEE INFOCOM, 2026, pp. 1--10.
+
+\bibitem{gim2024promptcache}
+I.~Gim, G.~Chen, S.-s. Lee, N.~Sarda, A.~Khandelwal, L.~Zhong, Prompt cache:
+  Modular attention reuse for low-latency inference, in: Proc. Mach. Learn.
+  Syst. (MLSys), 2024.
+
+\bibitem{liu2024cachegen}
+Y.~Liu, H.~Li, Y.~Cheng, S.~Ray, Y.~Huang, Q.~Zhang, K.~Du, J.~Yao, S.~Lu,
+  G.~Ananthanarayanan, M.~Maire, H.~Hoffmann, A.~Holtzman, J.~Jiang,
+  {CacheGen}: {KV} cache compression and streaming for fast large language
+  model serving, in: Proc. ACM SIGCOMM, 2024, pp. 38--56.
+\newblock \href {https://doi.org/10.1145/3651890.3672274}
+  {\path{doi:10.1145/3651890.3672274}}.
+
+\bibitem{yao2025cacheblend}
+J.~Yao, H.~Li, Y.~Liu, S.~Ray, Y.~Cheng, Q.~Zhang, K.~Du, S.~Lu, J.~Jiang,
+  {CacheBlend}: Fast large language model serving for {RAG} with cached
+  knowledge fusion, in: Proc. Eur. Conf. Comput. Syst. (EuroSys), 2025, pp.
+  94--109.
+
+\bibitem{chen2026edgeinference}
+Z.~Chen, B.~Zhu, J.~Wang, H.~Shin, A.~Nallanathan, D.~Niyato, Network edge
+  inference for large language models: Principles, techniques, and
+  opportunities, ACM Comput. Surv. 58~(12) (2026) 1--35.
+
+\bibitem{liu2025privacy}
+K.~Liu, Y.~Fu, G.~Xu, W.~Zheng, M.~Ding, Y.~Wu, T.~Q.~S. Quek, Backhaul
+  traffic-aware edge caching for recommended content with personalized privacy,
+  IEEE Trans. Netw. Service Manag. 22~(6) (2025) 5375--5389.
+
+\bibitem{xu2018service}
+J.~Xu, L.~Chen, P.~Zhou, Joint service caching and task offloading for mobile
+  edge computing in dense networks, in: Proc. IEEE INFOCOM, 2018, pp. 207--215.
+
+\bibitem{poularakis2019service}
+K.~Poularakis, J.~Llorca, A.~M. Tulino, I.~Taylor, L.~Tassiulas, Joint service
+  placement and request routing in multi-cell mobile edge computing networks,
+  in: Proc. IEEE INFOCOM, 2019, pp. 10--18.
+
+\bibitem{xu2023foundation}
+M.~Xu, D.~Niyato, H.~Zhang, J.~Kang, Z.~Xiong, S.~Mao, Z.~Han, Joint foundation
+  model caching and inference of generative {AI} services for edge
+  intelligence, in: Proc. IEEE GLOBECOM, 2023, pp. 3548--3553.
+
+\bibitem{qu2024trimcaching}
+G.~Qu, Z.~Lin, F.~Liu, X.~Chen, K.~Huang, {TrimCaching}: Parameter-sharing {AI}
+  model caching in wireless edge networks, in: Proc. IEEE Int. Conf. Distrib.
+  Comput. Syst. (ICDCS), 2024, pp. 36--46.
+
+\bibitem{vural2017transient}
+S.~Vural, N.~Wang, P.~Navaratnam, R.~Tafazolli, Caching transient data in
+  internet content routers, IEEE/ACM Trans. Netw. 25~(2) (2017) 1048--1061.
+
+\bibitem{zhu2019transient}
+H.~Zhu, Y.~Cao, X.~Wei, W.~Wang, T.~Jiang, S.~Jin, Caching transient data for
+  {Internet of Things}: A deep reinforcement learning approach, IEEE Internet
+  Things J. 6~(2) (2019) 2074--2083.
+
+\bibitem{david2021tflm}
+R.~David, J.~Duke, A.~Jain, V.~Janapa~Reddi, N.~Jeffries, J.~Li, N.~Kreeger,
+  I.~Nappier, M.~Natraj, T.~Wang, P.~Warden, R.~Rhodes, {TensorFlow Lite
+  Micro}: Embedded machine learning for {TinyML} systems, in: Proc. Mach.
+  Learn. Syst. (MLSys), Vol.~3, 2021.
+
+\bibitem{zhang2024dtcaching}
+Z.~Zhang, Y.~Liu, Z.~Peng, M.~Chen, D.~Xu, S.~Cui, Digital twin-assisted
+  data-driven optimization for reliable edge caching in wireless networks, IEEE
+  J. Sel. Areas Commun. 42~(11) (2024) 3306--3320.
+
+\bibitem{breslau1999zipf}
+L.~Breslau, P.~Cao, L.~Fan, G.~Phillips, S.~Shenker, Web caching and
+  {Zipf}-like distributions: Evidence and implications, in: Proc. IEEE INFOCOM,
+  Vol.~1, 1999, pp. 126--134.
+
+\bibitem{chen2017uav}
+M.~Chen, M.~Mozaffari, W.~Saad, C.~Yin, M.~Debbah, C.-S. Hong, Caching in the
+  sky: Proactive deployment of cache-enabled unmanned aerial vehicles for
+  optimized quality-of-experience, IEEE J. Sel. Areas Commun. 35~(5) (2017)
+  1046--1061.
+
+\bibitem{khuller1999budgeted}
+S.~Khuller, A.~Moss, J.~S. Naor, The budgeted maximum coverage problem, Inf.
+  Process. Lett. 70~(1) (1999) 39--45.
+
+\bibitem{xu2023metaverse}
+M.~Xu, W.~C. Ng, W.~Y.~B. Lim, J.~Kang, Z.~Xiong, D.~Niyato, Q.~Yang, X.~Shen,
+  C.~Miao, A full dive into realizing the edge-enabled metaverse: Visions,
+  enabling technologies, and challenges, IEEE Commun. Surveys Tuts. 25~(1)
+  (2023) 656--700.
+
+\end{thebibliography}

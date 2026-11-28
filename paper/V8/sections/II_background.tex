@@ -1,0 +1,253 @@
+\section{A unified model for illustrating the couplings}
+\label{sec:II_background}
+
+The couplings of Table~\ref{tab:pairs} are reported under different system models, workloads, and metrics, so their sizes cannot be compared across studies. This section restates representative formulations of the reviewed research lines in one model, the UCM, so that selected couplings can be illustrated under shared assumptions in Section~\ref{sec:IX_evaluation}. The model is a tool for the survey, not a contribution in its own right. It has a base system and four layers, one per axis of the taxonomy. Each layer has a switch that sets it to a classical default, so the model captures representative formulations of earlier research lines under explicitly stated assumptions (Section~\ref{subsec:special}). Fig.~\ref{fig:ucm} shows how the parts connect, and Table~\ref{tab:defaults} lists the symbols with their default~values.
+
+\subsection{Network, time scale, and service chain}
+\label{subsec:network}
+The network covers a square region $\mathcal{A}=[0,L]^2$. It has a set $\mathcal{B}$ of $B$ base stations (BSs) at fixed positions $\mathbf{y}_b\in\mathcal{A}$, owned by one service provider (SP), and a set $\mathcal{N}$ of $N$ mobile devices. Device $u$ is at position $\mathbf{x}_u(t)$ in slot $t$ and is attached to the nearest BS,
+\begin{equation}
+\sigma_u(t)=\arg\min_{b\in\mathcal{B}}\ \lVert \mathbf{x}_u(t)-\mathbf{y}_b\rVert .
+\label{eq:attach}
+\end{equation}
+so the cells are the Voronoi regions of the BS positions. The evaluation of Section~\ref{sec:IX_evaluation} places $B=4$ BSs at the centers of the four quadrants of $\mathcal{A}$.
+
+Time runs on two scales: caches are refilled at the start of each epoch $e\in\{1,\dots,E\}$, a placement period, and requests are served during the epoch. In the proactive caching literature the refill happens off peak~\cite{bastug2014living}; the UCM does not model the daily load cycle. Epochs are placement periods of equal length, set by how often the SP can refresh its caches and not by the demand. What matters for prediction is how many requests an epoch carries per item and how much popularity changes between epochs, not the epoch length in seconds: with the defaults an epoch lasts $T\Delta=100$~s and carries about four requests per item, and Section~\ref{subsec:res_time} varies this number. Each epoch has $T$ slots of length $\Delta$ seconds. In every slot, device $u$ issues at most one request: it is active with probability $\beta_u\in(0,1]$, independently across slots, and silent otherwise. An epoch therefore carries $T\sum_u\beta_u$ requests on average, or $\beta NT$ when all devices have the same activity $\beta$. The first $E_0$ epochs warm up the estimators and are excluded from all metrics. A reactive cache is the limit in which the placement period shrinks to a single request: the cache changes its content after every miss and forms no explicit estimate of demand (Section~\ref{subsec:time}).
+
+A request is served by the nearest tier that holds a usable copy. Fig.~\ref{fig:ucm} shows the five tiers, indexed by $k$: the device's own cache ($k=0$), a D2D neighbor in contact ($k=1$), the serving BS $\sigma_u(t)$ ($k=2$), another BS of the same SP over the inter-BS link ($k=3$), and the core network over the backhaul ($k=4$). Tier $k$ has delay $d_k$ with $d_0<d_1<\dots<d_4$. Tier 3 exists only when the SP coordinates its BSs (Section~\ref{subsec:people}).
+
+The radio layer is summarized by one delay per tier, with no channel, rate, or interference model, so that the cost of each cache decision stays explicit and comparable across research lines. Delivery schemes that change the radio layer itself, such as coded multicasting~\cite{maddahali2014fundamental,ji2016fundamental}, fall outside the~model.
+
+
+\input{sections/fig_ucm}
+
+\subsection{Content catalog and the hit rule (meaning layer)}
+\label{subsec:meaning}
+The catalog $\mathcal{F}$ has $F$ items, and item $i$ has size $s_i>0$. Node $n$ has storage $C_n$ in the same units, and the items it stores must fit, $\sum_i s_iX_{n,i}\le C_n$ (Section~\ref{subsec:placement}). With equal sizes, $s_i=1$, a cache of capacity $C$ holds $C$ items. The evaluation uses equal sizes, since unequal sizes change the placement algorithm but not the trade-offs of Section~\ref{sec:IX_evaluation}. Each item $i$ carries a unit-norm embedding $\mathbf{v}_i\in\mathbb{R}^{D}$ that represents its meaning; in practice, $\mathbf{v}_i$ is the output of a trained encoder (for video or text, say), and the dimension $D$ is the size of that output. Items are grouped into $K$ semantic classes, indexed by $\ell\in\{1,\dots,K\}$, with centers $\mathbf{c}_1,\dots,\mathbf{c}_K$ drawn uniformly on the unit sphere. Item $i$ belongs to class $\ell(i)$, with classes assigned in equal shares in random order, and
+\begin{equation}
+\mathbf{v}_i=\frac{\mathbf{c}_{\ell(i)}+(\varsigma/\sqrt{D})\,\mathbf{z}_i}{\big\lVert \mathbf{c}_{\ell(i)}+(\varsigma/\sqrt{D})\,\mathbf{z}_i\big\rVert},\qquad \mathbf{z}_i\sim\mathcal{N}(\mathbf{0},\mathbf{I}_D),
+\label{eq:embed}
+\end{equation}
+where $\varsigma$ sets how spread a class is. The similarity of two items is $S_{ij}=\mathbf{v}_i^{\top}\mathbf{v}_j\in[-1,1]$, and $S_{ii}=1$.
+
+A class stands for a group of items that can serve the same need, and what it contains depends on the application. In video streaming, a class can hold the versions of one title in different resolutions and languages, or the episodes of one series. For language model queries, it holds the paraphrases of one question~\cite{gill2024meancache}. For model caching, it holds the tasks that one cached model can serve~\cite{zheng2024knowledge}. The number of classes $K$ and the spread $\varsigma$ are thus properties of the catalog and the encoder, and they can be fitted to the embeddings of a real catalog. In~\eqref{eq:embed} the classes are disjoint. An item that belongs to several classes, such as a film that is both a thriller and a drama, is obtained by replacing $\mathbf{c}_{\ell(i)}$ with a weighted sum $\sum_\ell w_{i\ell}\mathbf{c}_\ell$ of the centers of its classes, with $w_{i\ell}\ge0$ and $\sum_\ell w_{i\ell}=1$, before normalization, so that it is similar to items of each of them. Nothing else in the model changes, because the hit rule below uses only the similarities $S_{ij}$ and never the class~labels.
+
+For large $D$, $\lVert\mathbf{c}_\ell+(\varsigma/\sqrt D)\mathbf{z}\rVert^2\approx1+\varsigma^2$, so two items of the same class have similarity close to $1/(1+\varsigma^2)$. Two items of classes $\ell\neq\ell'$ have similarity close to $\mathbf{c}_\ell^{\top}\mathbf{c}_{\ell'}$, which has mean $0$ and standard deviation about $1/\sqrt D$. \emph{Example.} With the defaults of Table~\ref{tab:defaults} ($\varsigma=0.4$, $D=16$), the first value is $0.862$ and the second is $0.25$. To check these approximations, we drew one catalog from~\eqref{eq:embed} with the defaults, the \emph{sampled catalog} used for the examples of this subsection. Its within-class similarities have mean $0.869$ (standard deviation $0.048$), and its across-class similarities have mean $0.00$ (standard deviation~$0.25$).
+
+A cached item $j$ \emph{covers} a request for item $i$ when the two are similar enough. We record this by the coverage indicator $A_{ij}\in\{0,1\}$, which equals one if a cached copy of item $j$ may be delivered in place of item $i$, and zero otherwise. With a similarity threshold $\tau\in(0,1]$,
+\begin{equation}
+A_{ij}=\mathbf{1}\{S_{ij}\ge\tau\},
+\label{eq:hit}
+\end{equation}
+and the $F\times F$ matrix $\mathbf{A}=[A_{ij}]$ is the coverage matrix of the catalog. Since $S_{ii}=1$, every item covers itself. Rule~\eqref{eq:hit} is symmetric; substitution in practice is often one-way, since a high-resolution version can serve a low-resolution request but not the reverse, and an asymmetric $\mathbf{A}$ would capture it without changing the rest of the model. If several cached items in the serving tier cover the request, the most similar one is delivered, and the fidelity of the delivery for a request for item $i$ is
+\begin{equation}
+\phi_i=\max_{j\in\mathcal{H}_k}\ S_{ij}\,A_{ij},
+\label{eq:fidelity}
+\end{equation}
+where $\mathcal{H}_k$ is the set of items cached at the serving tier $k$ and available to the requester (Section~\ref{subsec:metrics}). The number of items that cover a request, $\sum_j A_{ij}$, measures how much one cached copy can serve. \emph{Example.} In the sampled catalog, this number is $1.03$ at $\tau=0.95$, $2.16$ at $\tau=0.9$, $3.81$ at $\tau=0.85$, $4.60$ at $\tau=0.8$, and $5.35$ at $\tau=0.7$. Each class holds $F/K=5$ items, and for $\tau\ge0.8$ more than 99\% of the covering pairs lie in the same class. The class size therefore bounds the gain in effective capacity until $\tau$ is low enough to cross classes, where fidelity falls quickly.
+
+Setting $\tau=1$ switches the meaning layer off: only an exact copy covers a request and $\phi_i=1$ for every hit. Lower $\tau$ trades fidelity for coverage, which is the setting of semantic caching studies~\cite{yu2023semcache}. Because~\eqref{eq:embed} is synthetic, Section~\ref{sec:IX_evaluation} reports trends against $\tau$ and draws no conclusions from absolute fidelity values. Since $\phi_i$ is the same similarity that defines the hit, it cannot by itself reveal a delivery with the wrong meaning. The evaluation therefore also uses the class labels as ground truth: a hit served by an item of another class counts as \emph{wrong reuse}, and Section~\ref{subsec:res_meaning} charges each wrong hit a refetch over the backhaul and counts the storage taken by the semantic index. The cost of computing embeddings and searching the index enters only through these two~terms.
+
+\subsection{Demand and its dynamics (time layer)}
+\label{subsec:time}
+In epoch $e$, an active device $u$ draws its request independently from a popularity vector $\mathbf{q}_u(e)=(q_{u,1}(e),\dots,q_{u,F}(e))$, which we write as
+\begin{equation}
+\mathbf{q}_u(e)=(1-\lambda)\,\mathbf{q}(e)+\lambda\,\mathbf{p}_u .
+\label{eq:userpref}
+\end{equation}
+Here $\mathbf{q}(e)=(q_1(e),\dots,q_F(e))$ is the common popularity of the catalog, $\mathbf{p}_u$ is the preference profile of user $u$, and the weight $\lambda\in[0,1]$ sets how far individual taste departs from the crowd. With $\lambda>0$, the model describes demand at the level of the user, as in the per-user and per-context predictions of~\cite{bastug2014living,muller2017context,tadrous2016optimal}. A BS then sees the mix of the profiles of the users in its cell, while a device can learn its own $\mathbf{p}_u$. With $\lambda=0$, every device follows the common popularity. This is the independent reference model, and it reproduces the hit ratios observed at real web proxies when popularity is Zipf-like~\cite{breslau1999zipf}. The evaluation uses $\lambda=0$, and the rest of this subsection describes $\mathbf{q}(e)$. Let $R_e(i)\in\{1,\dots,F\}$ be the popularity rank of item $i$ in epoch $e$, and let $H_{n,\gamma}=\sum_{m=1}^{n}m^{-\gamma}$. Then
+\begin{equation}
+q_i(e)=\frac{R_e(i)^{-\gamma}}{H_{F,\gamma}},
+\label{eq:zipf}
+\end{equation}
+where the exponent $\gamma\ge0$ sets how concentrated demand is. A single exact-match cache that holds the $C$ most popular items has hit ratio
+\begin{equation}
+h_{\mathrm{top}}(C)=\frac{H_{C,\gamma}}{H_{F,\gamma}}.
+\label{eq:topc}
+\end{equation}
+\emph{Example.} For $F=400$ and $\gamma=0.8$, this gives $0.294$, $0.388$, and $0.498$ for $C=10$, $20$, and $40$. Doubling the cache from 20 to 40 items adds only 11 points of hit ratio, the diminishing return that heavy-tailed demand imposes on storage.
+
+Popularity drifts between epochs. Real catalogs are not stationary: new items arrive, interest in old ones decays, and request traces show a temporal locality that a static popularity misses~\cite{traverso2013temporal}. Drift is also what makes prediction a problem, since under a fixed popularity a cache could count requests until its estimate converges. We model it in the simplest way that keeps the Zipf profile. At the end of epoch $e$, each item joins a set $\mathcal{D}_e$ independently with probability $\delta$, and the ranks of the items in $\mathcal{D}_e$ are permuted uniformly at random among themselves. Items outside $\mathcal{D}_e$ keep their ranks. The drift rate $\delta\in[0,1]$ is the expected fraction of the catalog that changes rank per epoch, so about $\delta F$ items move per epoch. $\delta=0$ gives static popularity. Because the moved items are chosen uniformly, drift reaches the head of the distribution as often as the tail, and a cache that relied on last epoch's head loses part of its hits at once. Drift also stands in for catalog churn, since an item that jumps from the tail to the head looks to the cache like a new release. Items whose content changes, such as news or live data, add a freshness constraint, because a cached copy loses value as it ages even while the item stays popular~\cite{kam2017freshness}. The UCM does not model content versions (Section~\ref{subsec:assumptions}). Three variants of this demand model serve as controls in Section~\ref{sec:IX_evaluation}: \emph{temporal locality}, in which a request repeats one of the last 50 requests in the network with probability $\ell$ and is drawn from $\mathbf q(e)$ otherwise; \emph{cell-specific popularity}, in which the popularity in each cell mixes $\mathbf q(e)$ with weight $1-\lambda_{\mathrm{cell}}$ and a ranking of its own with weight $\lambda_{\mathrm{cell}}$; and \emph{class-correlated popularity}, in which the items of a class hold adjacent ranks, so that whole classes are~popular.
+
+Proactive caches never see $\mathbf{q}(e)$. They see the request counts $\mathbf{n}(e-1)$ of the previous epoch and form an estimate $\hat{\mathbf{q}}(e)$ with one of five estimators. Each estimate adds a smoothing constant $\epsilon>0$ to every count and is normalized to sum to one.
+\begin{itemize}
+\item \emph{Oracle:} $\hat{\mathbf{q}}(e)=\mathbf{q}(e)$. It knows the true popularity of the current epoch but not the requests that will be drawn from it, and it is the upper benchmark for every predictor.
+\item \emph{Last epoch:} $\hat{\mathbf{q}}(e)\propto \mathbf{n}(e-1)+\epsilon$.
+\item \emph{Window:} $\hat{\mathbf{q}}(e)\propto \sum_{l=1}^{W}\mathbf{n}(e-l)+\epsilon$.
+\item \emph{Exponentially weighted moving average (EWMA):} $\mathbf{m}(e)=\alpha\,\mathbf{n}(e-1)+(1-\alpha)\,\mathbf{m}(e-1)$ with $\mathbf{m}(0)=\mathbf{0}$, and $\hat{\mathbf{q}}(e)\propto\mathbf{m}(e)+\epsilon$.
+\item \emph{Memory-bounded EWMA:} the EWMA state keeps only its $M$ largest entries and sets the others to zero after each update. The predictor then stores $M$ (identifier, counter) pairs, so $M$ is a proxy for the memory of a small controller (Section~\ref{subsec:device}).
+\end{itemize}
+In the first epoch no counts exist and every estimator except the oracle starts from the uniform vector.
+
+These estimators use only the request history. A predictor can also use side information $\mathbf{x}(e)$ from outside the cache, such as the context of the connected users~\cite{muller2017context}, social ties~\cite{bastug2014living}, recommendations that steer demand~\cite{tadrous2015proactive}, or the release schedule of new items. The general form is $\hat{\mathbf{q}}(e)=f\big(\mathbf{n}(e-1),\mathbf{n}(e-2),\dots;\mathbf{x}(e)\big)$, which the learned predictors of Section~\ref{sec:IV_time} fill. The counting estimators are the special case without side information and show what the request history alone~achieves.
+
+\emph{Reactive policies.} The estimators above serve proactive placement: the content of a cache is fixed for an epoch and chosen from $\hat{\mathbf{q}}(e)$. A reactive cache instead updates its content after every request, from the requests it sees. On a miss, the requested item is fetched, served, and inserted, and if the cache is full an eviction rule removes one item. We include four rules at the BSs. Least recently used (LRU) evicts the item whose last request is the oldest. Least frequently used (LFU) counts the requests for every item and replaces the cached item with the smallest count when a more frequent item is requested. \emph{Aged LFU} is LFU with all counts halved at the end of every epoch, so old requests fade at the same pace as in the EWMA. A \emph{TinyLFU-style} cache keeps LRU order but admits a missed item only if its aged count exceeds that of the LRU victim, the admission rule of~\cite{einziger2017tinylfu} with exact counts in place of a sketch. The last two are adaptive reactive policies; like ARC~\cite{megiddo2003arc} and LRU-K~\cite{oneil1993lruk}, they combine recency and frequency. Under the independent reference model with static popularity, the hit ratio of LRU is predicted accurately by the characteristic-time approximation~\cite{che2002hierarchical,fricker2012versatile,martina2014unified}, and LFU converges to the cache of the $C$ most popular items. \emph{Example.} The characteristic-time approximation~\cite{che2002hierarchical} gives the LRU hit ratio $\sum_iq_i(1-e^{-q_it_C})$, where $t_C$ solves $\sum_i(1-e^{-q_it_C})=C$. For $F=400$, $\gamma=0.8$, and $C=20$ this gives $0.2188$, and the simulated LRU hit ratio at $\delta=0$ in Section~\ref{subsec:res_time} is $0.218$. Reactive caches need no prediction and no periodic bulk transfer, but each BS learns only from the requests of its own cell, which are few at the edge~\cite{leconte2016placing} (Section~\ref{subsec:reactive}). By default the proactive estimators pool the counts of all cells, which the SP can do because it places content centrally; Section~\ref{subsec:res_time} separates the value of this pooling from the value of prediction by also running per-cell estimators and reactive caches that share their~state.
+
+Two effects limit the proactive estimators. The first is sampling noise: an epoch has about $\beta NT$ requests for $F$ items, four per item on average with the defaults, so counts in the tail are unreliable. Windows and EWMA reduce this noise by pooling epochs. The second is lag: pooled counts describe the past, and under drift they mix old and new rankings. The EWMA state has a mean age of $(1-\alpha)/\alpha$ epochs, one epoch for $\alpha=0.5$, and a window of $W$ epochs has mean age $(W-1)/2$. The best estimator therefore depends on the drift rate, which is the trade-off Section~\ref{sec:IX_evaluation} measures. We report the \emph{regret} of an estimator as its hit-ratio gap to the oracle under the same drift. Learned predictors, from deep networks to reinforcement learning~\cite{wang2020dlcaching,nomikos2021rl}, replace these estimators in the same slot of the model. The time layer is switched off by the oracle with $\delta=0$, the static and known popularity assumed in much of the placement literature~\cite{shanmugam2013femtocaching}.
+
+\subsection{Mobility and contacts (place layer)}
+\label{subsec:place}
+Devices follow a random-direction model with reflection at the borders of $\mathcal{A}$. Device $u$ moves at constant speed $v$ with heading $\theta_u(t)$. At the start of each slot it redraws its heading uniformly on $[0,2\pi)$ with probability $p_\theta$ and keeps it otherwise, and then moves by $v\Delta(\cos\theta_u,\sin\theta_u)$.
+
+Two devices can exchange an item only if they stay in range for the transfer time $t_f$. We estimate the remaining contact time from the current distance and the mean relative speed, which is $4v/\pi$ for two devices that move at speed $v$ in independent uniform directions. A link from $w$ to $u$ is therefore usable in slot $t$ when the pair is expected to stay in range for $t_f$, that is, when
+\begin{equation}
+\eta_{uw}(t)=\mathbf{1}\big\{\,g_{uw}(t)+4vt_f/\pi\le r\big\},
+\label{eq:contact}
+\end{equation}
+where $g_{uw}(t)=\lVert\mathbf{x}_u(t)-\mathbf{x}_w(t)\rVert$ and $r$ is the D2D range. For $v=0$ this is the range condition alone. Condition~\eqref{eq:contact} is equivalent to $g_{uw}(t)\le r_{\mathrm{eff}}(v)$ with the effective range
+\begin{equation}
+r_{\mathrm{eff}}(v)=r-\frac{4vt_f}{\pi}.
+\label{eq:reff}
+\end{equation}
+\emph{Derivation.} For two devices that move at speed $v$ in independent uniform directions, the difference of headings $\Delta\theta$ is uniform on $[0,2\pi)$ and the relative speed is $2v\lvert\sin(\Delta\theta/2)\rvert$. Its mean is $\frac{1}{2\pi}\int_0^{2\pi}2v\lvert\sin(\theta/2)\rvert\,d\theta=4v/\pi$, which gives~\eqref{eq:contact}. Ignoring border effects, a device then has about $(N-1)\pi r_{\mathrm{eff}}^2/L^2$ usable neighbors. \emph{Example.} With the defaults this is $6.9$ at $v=0$, $5.3$ at $v=2$~m/s, and $0.9$ at $v=10$~m/s. With border effects, the simulator measures $6.0$, $4.6$, and $0.87$.
+
+In one slot a device moves $v\Delta$, which is 10~m at the default speed. The place layer is switched off by $v=0$, which gives the static D2D networks of~\cite{golrezaei2013femtocaching,ji2016fundamental}. As $v$ grows, fewer contacts satisfy~\eqref{eq:contact}, and above $\pi r/(4t_f)$, where $r_{\mathrm{eff}}(v)<0$, none does; with the defaults of Table~\ref{tab:defaults} this cutoff is about 15.7~m/s. The cutoff is a property of the usability rule, which treats every pair as separating at the mean relative speed, and of delivery within one contact. It is not a physical bound: two devices that move together can complete a transfer at any speed. The UCM thus models immediate service from a neighbor already in contact, completed within that contact, with fallback to the BS tiers; waiting for future encounters, accumulating an item over several contacts, and deadlines are outside it. Section~\ref{subsec:res_place} also evaluates a \emph{trajectory rule}, under which a link is usable when the pair is still within range $t_f$ later along the simulated trajectories. Mobility-aware D2D caching under richer mobility models was studied in~\cite{hosny2016impact,hosny2016centralized}, and Section~\ref{sec:VI_place} reviews these contact~models.
+
+\subsection{Cooperation and incentives (people layer)}
+\label{subsec:people}
+The people layer has two sides, because base station caches and device caches have different owners.
+
+\emph{User side.} Sharing storage costs a user energy and memory. Device $u$ has a private cost $\kappa c_u$ per epoch for taking part, with $c_u$ drawn independently and uniformly on $[0,1]$. The SP pays a reward $\kappa\rho$ per epoch to every participant, where $\rho\in[0,1]$ is the reward level. A user takes part when the reward covers its cost, so the set of participants is
+\begin{equation}
+\mathcal{P}(\rho)=\{u\in\mathcal{N}:\ c_u\le\rho\},\qquad \mathbb{E}\,\lvert\mathcal{P}(\rho)\rvert=\rho N .
+\label{eq:participation}
+\end{equation}
+Only participants cache content and serve neighbors, but non-participants can still receive items over D2D and so free ride; the gap in mean latency between the two groups measures how much of the benefit stays with those who pay the cost. Free riding is a design choice of the model: an SP that serves D2D requests only for participants would remove it, at the price of fewer D2D hits. This uniform-cost model is the simplest form of the incentive problems in~\cite{chen2016d2dstackelberg,hamidouche2016contracts}, where costs and preferences vary across users and the operator does not observe~them.
+
+\emph{SP side.} The SP chooses between \emph{independent} and \emph{coordinated} BS caches. Independent caches are filled by the same rule at every BS and no inter-BS transfer is allowed. Coordinated caches are filled jointly (Section~\ref{subsec:placement}), and a BS that lacks an item can fetch it from another BS over the inter-BS link (tier 3). Coordination is the SP-side cooperation studied in femtocaching and cooperative edge caching~\cite{shanmugam2013femtocaching,paschos2018role}. Independent caches store the same $C_{\mathrm b}$ items at every BS, so the network holds $C_{\mathrm b}$ distinct items. Coordinated caches can hold up to $BC_{\mathrm b}$ distinct items, at the price of the slower tier 3 for items that sit at another~BS.
+
+\emph{SP cost and the leader's problem.} Let $h_k(\rho)$ be the expected share of requests served by tier $k$ under reward level $\rho$. The SP pays $c_{\mathrm{bh}}$ per backhaul request, $c_{\mathrm{ib}}$ per inter-BS transfer, and the rewards. An epoch carries $\beta NT$ requests on average, so the expected cost per request is
+\begin{equation}
+J_{\SP}(\rho)=c_{\mathrm{bh}}\,h_4(\rho)+c_{\mathrm{ib}}\,h_3(\rho)+\frac{\kappa\rho\,\mathbb{E}\,\lvert\mathcal{P}(\rho)\rvert}{\beta NT}.
+\label{eq:spcost}
+\end{equation}
+The SP moves first and picks the reward, and users respond through~\eqref{eq:participation}. This is the leader--follower structure of the Stackelberg incentive designs of~\cite{chen2016d2dstackelberg,shen2016stackelberg}. Here, however, the reward is uniform and each user's response is a threshold on its private cost, so the followers do not interact strategically and the leader's problem reduces to a one-dimensional minimization of the SP cost:
+\begin{equation}
+\rho^\star=\arg\min_{\rho\in[0,1]} J_{\SP}(\rho).
+\label{eq:stackelberg}
+\end{equation}
+Raising $\rho$ adds participants, which lowers $h_4$, but every participant is paid: by~\eqref{eq:participation}, the reward paid per epoch is $\kappa\rho\,\mathbb{E}\lvert\mathcal{P}(\rho)\rvert=\kappa\rho^2N$, and dividing by the $\beta NT$ requests of an epoch gives the payment term $\kappa\rho^2/(\beta T)$, which is $0.2\rho^2$ with the defaults. If $h_3$ and $h_4$ are differentiable in $\rho$, an interior optimum $\rho^\star\in(0,1)$ satisfies
+\begin{equation}
+-c_{\mathrm{bh}}\,h_4'(\rho^\star)-c_{\mathrm{ib}}\,h_3'(\rho^\star)=\frac{2\kappa\rho^\star}{\beta T},
+\label{eq:foc}
+\end{equation}
+so the SP stops raising the reward when the marginal saving in backhaul and inter-BS traffic equals the marginal payment. Setting the derivative of~\eqref{eq:spcost} to zero gives this condition. If $J_{\SP}$ is increasing at $\rho=0$, that is, if $-c_{\mathrm{bh}}h_4'(0)-c_{\mathrm{ib}}h_3'(0)<0$, no interior optimum exists and $\rho^\star=0$.
+
+This optimum depends on the other layers. When the SP coordinates its BSs, fewer requests reach the backhaul, so each extra participant saves less and $\rho^\star$ falls. When devices move fast, contacts are rare, participants serve fewer neighbors, and the saving per participant falls again. The incentive question is therefore coupled to SP-side cooperation and to mobility. Since $J_{\SP}$ counts only the SP's traffic and payments and not the latency that users gain, it biases $\rho^\star$ toward low rewards; a welfare objective would add the user-side gain. The people layer is switched off by $\rho=0$ with independent BSs, which leaves a BS-only network with no~cooperation.
+
+\subsection{Cache placement}
+\label{subsec:placement}
+Let $X_{n,i}\in\{0,1\}$ indicate that node $n$ stores item $i$, with $\sum_i s_iX_{n,i}\le C_n$, which is $\sum_i X_{n,i}\le C_n$ for equal sizes. BS caches have capacity $C_{\mathrm b}$ and device caches have capacity $C_{\mathrm d}$. All placements use $\hat{\mathbf{q}}(e)$ and are computed once per epoch.
+
+\emph{Independent BS caches.} Every BS stores the same set, chosen greedily to maximize the estimated covered demand
+\begin{equation}
+G(\mathcal{X})=\sum_{i\in\mathcal{F}}\hat q_i\,\mathbf{1}\Big\{\textstyle\sum_{j\in\mathcal{X}}A_{ij}>0\Big\}.
+\label{eq:cover}
+\end{equation}
+For $\tau=1$ this stores the $C_{\mathrm b}$ items with the largest $\hat q_i$, which is optimal for a single exact-match cache. For $\tau<1$, $G$ is a monotone submodular coverage function, and greedy selection under a cardinality constraint achieves at least $1-1/e$ of the optimum~\cite{nemhauser1978analysis}. With unequal sizes, the capacity constraint is a knapsack constraint and~\eqref{eq:cover} becomes a budgeted maximum coverage problem. Greedy selection by marginal gain per unit size, started from every small set of items, keeps the $1-1/e$ guarantee~\cite{khuller1999budgeted}, and the same density rule extends the coordinated and device placements below, as in the knapsack-based vehicular placement of~\cite{alnagar2022ojvt}.
+
+\emph{Coordinated BS caches.} The SP places items over all pairs $(b,j)$ greedily, one pair at a time, to maximize the expected latency saving. Users are spread over the cells, so each cell sees demand $\hat{\mathbf{q}}$. A request covered at the serving BS saves $\Lambda_2=d_4-d_2$, and one covered only at another BS saves $\Lambda_3=d_4-d_3$. Let $V_{b,i}$ be the saving that requests for item $i$ in cell $b$ already obtain from the current placement. The marginal gain of storing $j$ at $b$ is
+\begin{equation}
+\Gamma(b,j)=\sum_{i}A_{ij}\,\hat q_i\Big[(\Lambda_2-V_{b,i})^{+}+\sum_{b'\neq b}(\Lambda_3-V_{b',i})^{+}\Big],
+\label{eq:coopgain}
+\end{equation}
+where $(x)^+=\max(x,0)$. After each pick, $V$ is updated and the step repeats until every BS is full. The total saving is a facility-location function of the placement, which is monotone and submodular, and the per-BS capacities form a partition matroid. This is the structure of the FemtoCaching placement problem, for which greedy placement achieves at least half of the optimum~\cite{shanmugam2013femtocaching}.
+
+\emph{Device caches.} Devices store what the BS layer does not cover. The residual demand is $\tilde q_i\propto\hat q_i\,\mathbf{1}\{\sum_{b,j}X_{b,j}A_{ij}=0\}$. Two policies fill participant caches.
+\begin{itemize}
+\item \emph{Proportional:} each participant draws $C_{\mathrm d}$ distinct items with probabilities proportional to $\tilde q_i$. This policy ignores mobility.
+\item \emph{Mobility-aware:} the SP estimates the probability $\hat p_c$ that a given participant is a usable D2D contact. It is the mean number of usable contacts per participant, from~\eqref{eq:contact} at the start of the epoch, divided by $\lvert\mathcal{P}\rvert$. If $n_i$ participants store item $i$, a request for $i$ finds it nearby with probability about $1-(1-\hat p_c)^{n_i}$. The SP chooses replica counts that maximize $\sum_i\tilde q_i[1-(1-\hat p_c)^{n_i}]$ subject to $\sum_i n_i=C_{\mathrm d}\lvert\mathcal{P}\rvert$ and $n_i\le\lvert\mathcal{P}\rvert$. The objective is separable and concave in each $n_i$, so allocating one replica at a time to the largest marginal gain $\tilde q_i\,\hat p_c(1-\hat p_c)^{n_i}$ gives optimal counts. Replicas are then assigned to the participants with the most free slots. The rule treats contacts with different participants as independent, which is an approximation when devices cluster.
+\end{itemize}
+The mobility-aware policy needs the speed $v$ to evaluate~\eqref{eq:contact}. To separate the gain from knowing the speed, the evaluation also runs a third variant that computes $\hat p_c$ with a fixed pedestrian speed of 0.5~m/s whatever the true speed.
+
+Placement runs once per epoch, so its cost is spread over about $\beta NT$ requests. With exact matching, independent placement is a sort of $\hat{\mathbf q}$. For $\tau<1$, each greedy step scans $F$ candidates against $F$ requests, so independent placement costs $O(C_{\mathrm b}F^2)$ and coordinated placement costs $O(B^2C_{\mathrm b}F^2)$. Mobility-aware device placement costs $O(C_{\mathrm d}\lvert\mathcal P\rvert F)$.
+
+\subsection{Request service and performance metrics}
+\label{subsec:metrics}
+A request of device $u$ for item $i$ in slot $t$ is served by the first tier of the service chain in Fig.~\ref{fig:ucm} whose content covers it under~\eqref{eq:hit}. Tier 0 is the own cache if $u\in\mathcal{P}$. Tier 1 is the union of the caches of participants $w$ with $\eta_{uw}(t)=1$. Tier 2 is BS $\sigma_u(t)$. Tier 3 is the union of all BS caches under coordination and is empty otherwise. Let $k^\star\in\{0,\dots,4\}$ be the serving tier, the lowest tier whose content covers the request. All metrics are averaged over requests after the warm-up and over independent runs. In each run, $h_k$ is estimated as the fraction of the recorded requests that tier $k$ serves.
+\begin{itemize}
+\item \emph{Tier shares and hit ratio:} $h_k=\Pr[k^\star=k]$ and $h=1-h_4$.
+\item \emph{Backhaul load:} $h_4$, the share of requests that reach the core.
+\item \emph{Mean latency:} $\bar d=\sum_{k=0}^{4}h_k d_k$, also reported separately for participants and non-participants to measure free riding.
+\item \emph{Fidelity:} $\bar\phi$, the mean of $\phi_i$ in~\eqref{eq:fidelity} over hits.
+\item \emph{SP cost:} $J_{\SP}$ from~\eqref{eq:spcost}.
+\item \emph{Regret of a predictor:} the hit-ratio gap to the oracle under the same drift.
+\end{itemize}
+
+\subsection{Controller resource layer}
+\label{subsec:device}
+Placement and prediction may run on a small controller, such as a roadside unit or a microcontroller-class node, whose memory is limited. In the UCM this limit enters through the memory-bounded estimator of Section~\ref{subsec:time}, whose state holds $M$ entries against $F$ for an unbounded estimator; the hit-ratio loss as $M$ shrinks measures what the memory budget costs. With 16-bit identifiers and counters the table needs $4M$ bytes, 320~bytes for $M=80$, so for counting estimators the table is small. It grows with the catalog, however, and streaming summaries such as Space-Saving~\cite{metwally2005spacesaving} and the Count-Min sketch~\cite{cormode2005countmin}, which TinyLFU uses for cache admission~\cite{einziger2017tinylfu}, keep it sublinear in $F$. The tighter limits come from learned predictors, whose weights and activations must fit in tens to hundreds of kilobytes. Section~\ref{sec:VIII_devices} reviews both kinds of state~\cite{capogrosso2024tinyml,abushahla2025qnn}.
+
+\subsection{Assumptions and limitations}
+\label{subsec:assumptions}
+The evaluation makes seven simplifications, and Section~\ref{sec:XI_open} returns to those that open research problems: (i) equal item sizes, $s_i=1$, although the model allows sizes that turn the cardinality constraints into knapsack constraints; (ii) independent requests with $\beta=1$ and $\lambda=0$ in~\eqref{eq:userpref}, so every device is active in every slot and all devices share one popularity, whereas per-user preferences would raise the value of D2D sharing because neighbors would ask for different items; (iii) one delay per tier, with no rate, interference, or failed transfers; (iv) private user costs, uniform in the base case and Beta-distributed in a robustness check, and a one-step response to the reward, with repeated games and learning users outside the model; (v) synthetic embeddings with a fixed class structure and one class per item; (vi) one mobility model for all devices, whereas vehicular and pedestrian users in the same network would need a mixed model; and (vii) a fixed catalog whose items do not change, so churn enters only through drift and content versions and freshness are not modeled.
+
+\subsection{Special cases and default parameters}
+\label{subsec:special}
+Table~\ref{tab:special} lists the switch settings under which the UCM reduces to the setting of each research line. The reductions concern the system model: the UCM adopts the assumptions of each line without claiming to reproduce each paper's numbers.\label{subsec:defaults} Table~\ref{tab:defaults} gives the base case, and every experiment in Section~\ref{sec:IX_evaluation} changes only the parameters it names. All delays are in milliseconds and all costs are per request. The released simulator implements the equations of this section with $s_i=1$, $\lambda=0$, and one class per item, and exposes the activity $\beta$ as a parameter; Section~\ref{subsec:protocol} gives the run protocol and validates the simulator against the closed forms of this section.
+
+
+
+\begin{table*}[t]
+\centering
+\caption{Research lines mapped to the UCM: the switch settings, what the mapping preserves, and what it cannot represent.}
+\label{tab:special}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{87.4pt}>{\raggedright\arraybackslash}p{103.1pt}>{\raggedright\arraybackslash}p{151.1pt}>{\raggedright\arraybackslash}p{162.4pt}@{}}
+\toprule
+Research line & UCM switches & Preserved & Not representable \\
+\midrule
+Exact-match cache & $\tau=1$, oracle, $\delta=0$, $\rho=0$ & Known, static popularity; cache-the-most-popular placement & Unequal sizes in the evaluation ($s_i=1$) \\ \addlinespace[2pt]
+Reactive cache~\cite{che2002hierarchical,martina2014unified,einziger2017tinylfu} & $\tau=1$; LRU, LFU, aged LFU, or TinyLFU-style at BSs; $\rho=0$ & Online eviction and admission from observed requests; characteristic-time behavior of LRU & Ghost lists of ARC, LRU-K histories, learned eviction~\cite{song2020lrb}; scan patterns \\ \addlinespace[2pt]
+FemtoCaching~\cite{shanmugam2013femtocaching} & Coordinated BS\newline placement, $\rho=0$ & Joint placement over several caches; submodular coverage objective & A user reaching several helpers at once: here a user reaches its nearest BS directly and other BSs only over the slower tier 3 \\ \addlinespace[2pt]
+Proactive caching~\cite{bastug2014living} & $\tau=1$, estimated $\hat{\mathbf q}$, $\delta>0$ & Off-peak placement from estimates under drift & Social-tie seeding; user-level correlations ($\lambda>0$ is in the model but not simulated) \\ \addlinespace[2pt]
+Static D2D~\cite{golrezaei2013femtocaching} & $C_{\mathrm b}=0$, $v=0$, $\rho=1$ & Uncoded D2D delivery within a\newline collaboration range & Coded multicasting and the scaling-law regime of~\cite{ji2016fundamental} (out of scope) \\ \addlinespace[2pt]
+Mobility-aware D2D~\cite{hosny2016impact} & $v>0$, aware placement, $\rho=1$ & Speed-dependent usable contacts and placement weighted by them & Inter-contact time distributions, delivery spread over several contacts, mixed mobility models \\ \addlinespace[2pt]
+Stackelberg incentives~\cite{chen2016d2dstackelberg,shen2016stackelberg} & $\rho$ chosen by~\eqref{eq:stackelberg} & Leader commits to a reward; users respond by a cost threshold & Heterogeneous preferences, strategic interaction among users, contract menus; the leader's problem reduces to a one-dimensional minimization \\ \addlinespace[2pt]
+Semantic caching~\cite{yu2023semcache,sermpezis2018soft} & $\tau<1$ & Threshold hit rule, fidelity of reuse, class-limited coverage & Asymmetric substitution, learned encoders, utility-based soft hits; computation is charged only through index storage and wrong-reuse refetches \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\begin{table}[t]
+\footnotesize
+\centering
+\caption{Notation and default parameters of the UCM.}
+\label{tab:defaults}\label{tab:notation}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\columnwidth}{@{}l@{\extracolsep{\fill}}p{0.50\columnwidth}l@{}}
+\toprule
+Symbol & Meaning & Default \\
+\midrule
+$\mathcal{F}$, $F$, $s_i$ & Set of items, catalog size, item size & $F{=}400$, $s_i{=}1$ \\
+$\mathbf{q}(e)$, $\hat{\mathbf{q}}(e)$ & True, estimated popularity in epoch $e$ & \\
+$\gamma$, $R_e(i)$, $\delta$ & Zipf exponent, rank, drift rate & $\gamma{=}0.8$, $\delta{=}0.05$ \\
+$\mathbf{p}_u$, $\lambda$ & Preference of user $u$, its weight & $\lambda{=}0$ \\
+$\alpha$, $W$, $\epsilon$ & EWMA weight, window, smoothing & 0.5, 3, 0.1 \\
+$M$ & Memory of bounded predictor & \\
+$D$, $K$, $\varsigma$ & Embedding size, classes, spread & 16, 80, 0.4 \\
+$\mathbf{v}_i$, $S_{ij}$, $A_{ij}$ & Embedding, similarity, coverage & \\
+$\tau$, $\phi_i$ & Similarity threshold, fidelity & $\tau{=}1$ \\
+$\mathcal{B}$, $B$, $L$ & Set and number of BSs, region side & $B{=}4$, $L{=}600$~m \\
+$\mathcal{N}$, $N$ & Set and number of devices & $N{=}80$ \\
+$X_{n,i}$, $C_n$ & Placement, capacity of node $n$ & \\
+$C_{\mathrm b}$, $C_{\mathrm d}$ & BS and device cache sizes & 20, 10 \\
+$e$, $t$ & Epoch and slot indices & \\
+$E$, $E_0$, $T$, $\Delta$ & Epochs, warm-up, slots, slot length & 20, 3, 20, 5~s \\
+$\beta_u$ & Activity of device $u$ & 1 \\
+$\mathbf{x}_u(t)$, $\sigma_u(t)$ & Position, serving BS of device $u$ & \\
+$v$, $p_\theta$ & Speed, turn probability & 2~m/s, 0.2 \\
+$r$, $t_f$ & D2D range, transfer time & 100~m, 5~s \\
+$\eta_{uw}(t)$ & Usable D2D link indicator & \\
+$c_u$, $\rho$, $\mathcal{P}(\rho)$ & User cost, reward level, participants & $\rho{=}1$ \\
+$d_0,\dots,d_4$ & Tier delays (ms) & 1, 5, 20, 40, 100 \\
+$c_{\mathrm{bh}}$, $c_{\mathrm{ib}}$, $\kappa$ & Backhaul, inter-BS cost; reward scale & 1, 0.3, 4 \\
+$h_k$, $h$, $\bar d$ & Tier-$k$ share, hit ratio, latency & \\
+$J_{\SP}$ & SP cost per request & \\
+\bottomrule
+\end{tabular*}
+\end{table}
