@@ -1,4 +1,4 @@
-"""Refined UCM experiments for Section IX (follows SIMULATION_PLAN.md).
+"""Refined UCM experiments for Section 10 (follows SIMULATION_PLAN.md).
 30 runs per point; seeds 0..29 reused across policies (common random numbers).
 Raw per-run outputs are stored so effects can be estimated with standard errors."""
 import json, sys, itertools

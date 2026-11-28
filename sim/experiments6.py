@@ -23,7 +23,7 @@ def e6r(pool):
 
 
 def summarize(res, eps=1e-3):
-    """Interaction of semantic matching and coordination at each r (supplementary Table S-III).
+    """Interaction of semantic matching and coordination at each r (Table 17 of the article).
     I: half the 2x2 contrast of the hit ratio, in percentage points, mean and 95% CI over runs.
     Il: the same contrast on -log(miss ratio), per run (miss ratio floored at eps), then averaged."""
     from ucm import NAMES

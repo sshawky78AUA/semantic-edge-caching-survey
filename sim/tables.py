@@ -1,14 +1,14 @@
-"""Prints the numbers of the tables of the article and the supplement from the stored results.
+"""Prints the numbers of the tables of the article from the stored results.
 
 Usage (from sim/):  python3 tables.py [trace] [e5] [ratio] [rho] [rho_fine] [encoders]   (all if none given)
 
   trace     Table XII of the article: MovieTweetings replay (res5_trace.json)
   e5        Main effects and two-way interactions of the factorial E5 (res2_e5.json) and its
             variants E5b, E5t (res5_e5b.json, res4_e5t0.8.json, res4_e5t0.9.json)
-  ratio     Table S-III: semantic x coordination interaction versus r = B*Cb/K (res6_e6r_summary.json)
-  rho       Table S-II: cost-minimizing reward with bootstrap intervals (res2_e2.json, res3_e2r*.json)
-  rho_fine  Section IX: cost-minimizing reward on a grid of step 0.05 (res5_e2f.json)
-  encoders  Tables S-IV and S-V: similarity versus meaning on STS-B and Quora (res5_sts.json, res6_sts.json)
+  ratio     Table 17: semantic x coordination interaction versus r = B*Cb/K (res6_e6r_summary.json)
+  rho       Table 14: cost-minimizing reward with bootstrap intervals (res2_e2.json, res3_e2r*.json)
+  rho_fine  Section 10.3: cost-minimizing reward on a grid of step 0.05 (res5_e2f.json)
+  encoders  Tables 15 and 16: similarity versus meaning on STS-B and Quora (res5_sts.json, res6_sts.json)
 """
 import itertools
 import json
@@ -117,7 +117,7 @@ def rho():
 
 
 def rho_fine():
-    """Section IX of the article: reward grid of step 0.05 with 30 seeds (res5_e2f.json)."""
+    """Section 10.3 of the article: reward grid of step 0.05 with 30 seeds (res5_e2f.json)."""
     res = load('res5_e2f.json')
     C = NAMES.index('sp_cost')
     for v in (2.0, 10.0):

@@ -10,6 +10,6 @@ authors:
     given-names: John
 license: MIT
 repository-code: "https://github.com/sshawky78AUA/semantic-edge-caching-survey"
-version: "2.0.0"
-date-released: "2026-11-22"
+version: "3.0.0"
+date-released: "2026-11-28"
 keywords: [edge caching, semantic caching, proactive caching, D2D, simulation]

@@ -1,4 +1,4 @@
-"""Figures for Section IX from res2_*.json. Vector PDF, IEEE column widths.
+"""Figures for Section 10 from res2_*.json. Vector PDF, IEEE column widths.
 Palette: validated categorical slots (fixed order); markers and line styles give a
 second channel so identity never rests on color alone (print and CVD readers)."""
 import json, sys, itertools

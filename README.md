@@ -2,7 +2,7 @@
 
 Simulation code, results, and coding table for the survey
 
-> S. Hosny and J. Tadrous, "From Classical to Semantic Caching: A Survey of Content Caching at the Wireless Edge," submitted to *IEEE Communications Surveys & Tutorials*, 2026.
+> S. Hosny and J. Tadrous, "From Classical to Semantic Caching: A Survey of Content Caching at the Wireless Edge," submitted to *Journal of Network and Computer Applications* (Elsevier), 2026.
 
 The UCM places the four lines of edge caching research in one model. Each line is a layer that can be switched off:
 
@@ -11,7 +11,7 @@ The UCM places the four lines of edge caching research in one model. Each line i
 - **place:** random-direction mobility and D2D contacts that must last long enough for a transfer
 - **meaning:** semantic coverage of a request by similar items, and the fidelity of a semantic hit
 
-Section IX of the article defines the model and reports the experiments. The supplement gives the derivations, the experiment design, and the control experiments. Everything in both documents can be regenerated from this repository.
+Section 9 of the article defines the model, with its derivations, and Section 10 reports the experiments, the control experiments, and the checks on public data. Everything in them can be regenerated from this repository.
 
 ## Requirements
 
@@ -102,29 +102,29 @@ print(dict(zip(NAMES, out)))
 
 Seeds are fixed (seeds 0 to 29, or 0 to 19 for the control experiments), and the same seeds are used for every compared policy, so `--rerun` reproduces the stored results exactly. `UCM_WORKERS` sets the number of processes (default: all cores). The full rerun is about 23,000 runs of roughly 0.5 s each (about 3 CPU-hours, so under half an hour on 8 cores).
 
-`sim/tables.py` prints the numbers of the tables from the stored results, for example `python3 tables.py rho` for Table S-II.
+`sim/tables.py` prints the numbers of the tables from the stored results, for example `python3 tables.py rho` for Table 14.
 
 | Script and command | Experiment | Output | In the article |
 |---|---|---|---|
-| `experiments2.py validate` | Closed-form check: oracle, no drift, no D2D, C = 10, 20, 40 | `res2_validate.json` | Sec. IX, Sec. S-II |
-| `experiments2.py e1` | E1: drift and skew for five estimators; predictor memory | `res2_e1.json` | Fig. S1 |
-| `experiments2.py e1r` | E1r: proactive estimators vs. reactive LRU/LFU | `res2_e1r.json` | Fig. 5 |
-| `experiments2.py e2` | E2: reward with independent or coordinated BSs, 2 and 10 m/s | `res2_e2.json` | Fig. 6, Table S-II |
-| `experiments2.py e3` | E3: speed 0 to 30 m/s for three placement rules | `res2_e3.json` | Fig. S2 |
-| `experiments2.py e4` | E4: similarity threshold for three BS cache sizes and coordinated BSs | `res2_e4.json` | Fig. 7 |
-| `experiments2.py e5` | E5: 2^5 factorial design over the five factors | `res2_e5.json` | Fig. 8, Sec. S-VI |
-| `experiments3.py e1p`, `experiments4.py e1c` | Pooled vs. per-cell estimates; aged LFU, TinyLFU-style; temporal locality | `res3_e1p.json`, `res4_e1c.json` | Fig. 5, Sec. S-III |
-| `experiments4.py e1t`, `e1m` | Requests per item per epoch; memory knee at F = 800 | `res4_e1t.json`, `res4_e1m.json` | Sec. S-III |
-| `experiments3.py e2r 0..2` | Cost-minimizing reward under other cost laws, κ, and γ | `res3_e2r*.json` | Table S-II |
-| `experiments5.py e2f` | Reward grid of step 0.05, 30 seeds | `res5_e2f.json` | Sec. IX (`tables.py rho_fine`) |
-| `experiments4.py e3t` | Trajectory-based contact rule | `res4_e3t.json` | Fig. S2, Sec. S-V |
-| `experiments3.py e4s` | Exact / same-class / wrong-class hits; semantic index slots | `res3_e4s.json` | Fig. 7, Table S-I |
-| `experiments4.py e5s`, `e5sb`, `e5t 0.8`, `e5t 0.9` | Interaction under changed K, Cb, class-correlated and cell-specific popularity; factorial at τ = 0.8, 0.9 | `res4_e5*.json` | Sec. S-VI |
-| `experiments5.py e5b` | Factorial with EWMA as the low level of prediction | `res5_e5b.json` | Sec. S-VI |
-| `experiments6.py e6r` | Semantic × coordination interaction versus r = B·Cb/K | `res6_e6r.json`, `res6_e6r_summary.json` | Table S-III |
-| `realdata.py trace` | Replay of 921,398 MovieTweetings requests | `res5_trace.json` | Table XII |
-| `realdata.py sts`, `sts2` | Similarity vs. meaning on STS-B and Quora pairs | `res5_sts.json`, `res6_sts.json` | Tables S-IV, S-V |
-| `figs2.py e1 e1r e2 e3 e4 e5` | Figures from the stored results | `figs/*.pdf` | Figs. 5 to 8, S1, S2 |
+| `experiments2.py validate` | Closed-form check: oracle, no drift, no D2D, C = 10, 20, 40 | `res2_validate.json` | Sec. 10.1 |
+| `experiments2.py e1` | E1: drift and skew for five estimators; predictor memory | `res2_e1.json` | Fig. 5 |
+| `experiments2.py e1r` | E1r: proactive estimators vs. reactive LRU/LFU | `res2_e1r.json` | Fig. 6 |
+| `experiments2.py e2` | E2: reward with independent or coordinated BSs, 2 and 10 m/s | `res2_e2.json` | Fig. 7, Table 14 |
+| `experiments2.py e3` | E3: speed 0 to 30 m/s for three placement rules | `res2_e3.json` | Fig. 8 |
+| `experiments2.py e4` | E4: similarity threshold for three BS cache sizes and coordinated BSs | `res2_e4.json` | Fig. 9 |
+| `experiments2.py e5` | E5: 2^5 factorial design over the five factors | `res2_e5.json` | Fig. 10, Sec. 10.6 |
+| `experiments3.py e1p`, `experiments4.py e1c` | Pooled vs. per-cell estimates; aged LFU, TinyLFU-style; temporal locality | `res3_e1p.json`, `res4_e1c.json` | Fig. 6, Sec. 10.2 |
+| `experiments4.py e1t`, `e1m` | Requests per item per epoch; memory knee at F = 800 | `res4_e1t.json`, `res4_e1m.json` | Sec. 10.2 |
+| `experiments3.py e2r 0..2` | Cost-minimizing reward under other cost laws, κ, and γ | `res3_e2r*.json` | Table 14 |
+| `experiments5.py e2f` | Reward grid of step 0.05, 30 seeds | `res5_e2f.json` | Sec. 10.3 (`tables.py rho_fine`) |
+| `experiments4.py e3t` | Trajectory-based contact rule | `res4_e3t.json` | Fig. 8, Sec. 10.4 |
+| `experiments3.py e4s` | Exact / same-class / wrong-class hits; semantic index slots | `res3_e4s.json` | Fig. 9, Sec. 10.5 |
+| `experiments4.py e5s`, `e5sb`, `e5t 0.8`, `e5t 0.9` | Interaction under changed K, Cb, class-correlated and cell-specific popularity; factorial at τ = 0.8, 0.9 | `res4_e5*.json` | Sec. 10.6 |
+| `experiments5.py e5b` | Factorial with EWMA as the low level of prediction | `res5_e5b.json` | Sec. 10.6 |
+| `experiments6.py e6r` | Semantic × coordination interaction versus r = B·Cb/K | `res6_e6r.json`, `res6_e6r_summary.json` | Table 17 |
+| `realdata.py trace` | Replay of 921,398 MovieTweetings requests | `res5_trace.json` | Table 13 |
+| `realdata.py sts`, `sts2` | Similarity vs. meaning on STS-B and Quora pairs | `res5_sts.json`, `res6_sts.json` | Tables 15, 16 |
+| `figs2.py e1 e1r e2 e3 e4 e5` | Figures from the stored results | `figs/*.pdf` | Figs. 5 to 10 |
 
 The design and parameter choices are explained in `sim/SIMULATION_PLAN.md`.
 
@@ -134,12 +134,12 @@ The design and parameter choices are explained in `sim/SIMULATION_PLAN.md`.
 |---|---|
 | `sim/ucm.py` | The simulator: `run(seed, **params)` simulates one seeded run and returns the metrics |
 | `sim/run_ucm.py` | Command-line interface for your own runs, sweeps, CSV output, and plots |
-| `sim/experiments2.py` to `sim/experiments6.py` | The experiments of the article and the supplement |
+| `sim/experiments2.py` to `sim/experiments6.py` | The experiments of the article |
 | `sim/realdata.py` | Checks on public data (request trace and sentence-pair benchmarks) |
 | `sim/figs2.py`, `sim/tables.py` | Figures and table values from the stored results |
 | `sim/res*.json` | Raw per-run results of every point, with means and 95% confidence intervals |
-| `figs/` | The simulation figures of the article and the supplement (vector PDF) |
-| `review/cited_works.csv` | Every cited work with year, venue, preprint flag, citing sections, and its code for the synthesis of Section VIII (main axis, axes T/P/L/M/R, evidence A/S/D/X/N) |
+| `figs/` | The simulation figures of the article (vector PDF) |
+| `review/cited_works.csv` | Every cited work with year, venue, preprint flag, citing sections, and its code for the synthesis of Section 8 and Table 8 (main axis, axes T/P/L/M/R, evidence A/S/D/X/N) |
 
 ## Data for the checks on public data
 

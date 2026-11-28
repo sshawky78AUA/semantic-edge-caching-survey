@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Reproduces the simulation results, figures, and table values of the article and its supplement.
+# Reproduces the simulation results, figures, and table values of the article.
 #
 # Usage:
 #   ./run_all.sh               figures and table values from the stored results (seconds)
-#   ./run_all.sh --rerun       reruns every simulation of the article and the supplement, then
+#   ./run_all.sh --rerun       reruns every simulation of the article, then
 #                              rebuilds the figures and tables (about 23,000 runs, roughly 3 CPU-hours)
 #   ./run_all.sh --quick       smoke test: every simulation with 3 seeds per point, written to
 #                              quick/results and quick/figs, so the stored results are not touched
@@ -28,9 +28,9 @@ for a in "$@"; do
 done
 
 if [ "$RERUN" = 1 ]; then
-  echo "== Section IX experiments: validation, E1 to E5, E1r (30 seeds per point)"
+  echo "== Section 10 experiments: validation, E1 to E5, E1r (30 seeds per point)"
   $PY experiments2.py validate e1 e1r e2 e3 e4 e5
-  echo "== Control experiments (supplement)"
+  echo "== Control experiments (Section 10)"
   $PY experiments3.py e1p
   $PY experiments3.py e4s
   for p in 0 1 2; do $PY experiments3.py e2r "$p"; done
